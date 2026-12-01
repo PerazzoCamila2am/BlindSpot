@@ -47,3 +47,43 @@ Registro cronológico del proceso de desarrollo.
 - Creación del Product Backlog.
 - Configuración de Clean Architecture.
 - Configuración de integración continua.
+
+## Día 1 — Investigación y fundamentación
+
+### Actividades completadas
+
+- Investigación de fuentes oficiales municipales.
+- Identificación de antecedentes científicos.
+- Documentación de la problemática de accesibilidad urbana.
+- Análisis inicial del procedimiento de permisos de obra.
+- Redacción del Problem Statement.
+- Creación del registro de referencias.
+- Identificación formal de stakeholders.
+- Identificación preliminar de antecedentes comerciales.
+
+### Decisiones tomadas
+
+- Mantener el modelo de negocio B2G.
+- Concentrar el MVP en usuarios municipales.
+- Priorizar la conectividad peatonal accesible.
+- Proponer un indicador de conservación de accesibilidad.
+- Excluir la gestión legal de permisos del MVP.
+
+### Riesgos y limitaciones
+
+- No se ha validado comercialmente el producto.
+- Existen herramientas de coordinación de obras que
+  requieren un análisis competitivo más profundo.
+- Los datos municipales disponibles pueden estar
+  desactualizados o incompletos.
+- El índice de accesibilidad requiere una definición
+  matemática formal.
+
+### Próximas actividades
+
+- Definición de requerimientos funcionales.
+- Definición de requerimientos no funcionales.
+- Modelado de reglas de negocio.
+- Creación del Product Backlog.
+- Configuración de Clean Architecture.
+- Configuración de integración continua.
