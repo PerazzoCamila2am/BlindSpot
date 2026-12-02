@@ -1,4 +1,4 @@
-using BlindSpot.Domain.Entities;
+﻿using BlindSpot.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace BlindSpot.Infrastructure.Persistence;
@@ -24,6 +24,12 @@ public sealed class BlindSpotDbContext : DbContext
 
     public DbSet<AccessibilityProfile> AccessibilityProfiles =>
         Set<AccessibilityProfile>();
+
+    public DbSet<Scenario> Scenarios =>
+        Set<Scenario>();
+
+    public DbSet<UrbanIntervention> UrbanInterventions =>
+        Set<UrbanIntervention>();
 
     protected override void OnModelCreating(
         ModelBuilder modelBuilder)

@@ -1,4 +1,4 @@
-using BlindSpot.Application.Abstractions.Persistence;
+﻿using BlindSpot.Application.Abstractions.Persistence;
 using BlindSpot.Infrastructure.Persistence;
 using BlindSpot.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -24,6 +24,9 @@ public static class DependencyInjection
 
         services.AddScoped<DatabaseSeeder>();
 
+        services.AddScoped<IScenarioRepository, ScenarioRepository>();
+
         return services;
     }
 }
+
