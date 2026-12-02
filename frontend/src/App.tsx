@@ -12,6 +12,8 @@ import Sidebar from './components/layout/Sidebar'
 import Header from './components/layout/Header'
 import DashboardPage from './pages/DashboardPage'
 import NetworkPage from './pages/NetworkPage'
+import ScenariosPage from './pages/ScenariosPage'
+import SimulationsPage from './pages/SimulationsPage'
 
 function PendingPage({ title }: { title: string }) {
   return (
@@ -59,12 +61,12 @@ function ApplicationLayout() {
 
             <Route
               path="/scenarios"
-              element={<PendingPage title="Escenarios urbanos" />}
+              element={<ScenariosPage />}
             />
 
             <Route
               path="/simulations"
-              element={<PendingPage title="Simulaciones" />}
+              element={<SimulationsPage />}
             />
 
             <Route
@@ -95,3 +97,4 @@ export default function App() {
     </BrowserRouter>
   )
 }
+

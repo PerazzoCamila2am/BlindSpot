@@ -1,0 +1,288 @@
+﻿import { useState } from 'react'
+import {
+  Accessibility,
+  Route,
+  AlertTriangle,
+  Construction
+} from 'lucide-react'
+
+import type {
+  Scenario,
+  SimulationResult,
+  UrbanNetwork
+} from '../../types/blindspot'
+
+import MetricCard from '../../components/dashboard/MetricCard'
+import NetworkMap from '../../components/map/NetworkMap'
+import AriChart from './AriChart'
+import InterventionTimeline from './InterventionTimeline'
+import { formatDate } from '../../utils/dates'
+
+interface Props {
+  result: SimulationResult
+  scenario: Scenario
+  network: UrbanNetwork
+}
+
+function percentage(value: number | null) {
+  return value === null ? 'N/A' : `${value}%`
+}
+
+export default function SimulationResults({
+  result,
+  scenario,
+  network
+}: Props) {
+  const profiles = Array.from(
+    new Map(result.days.map(day => [
+      day.profileId,
+      day.profileName
+    ])).entries()
+  )
+
+  const [profileId, setProfileId] = useState(profiles[0]?.[0] ?? '')
+  const [dayIndex, setDayIndex] = useState(0)
+  const [routeIndex, setRouteIndex] = useState<number | null>(null)
+
+  const days = result.days
+    .filter(day => day.profileId === profileId)
+    .sort((a, b) => a.date.localeCompare(b.date))
+
+  const day = days[Math.min(dayIndex, days.length - 1)]
+
+  if (!day) {
+    return <p>No hay resultados disponibles.</p>
+  }
+
+  const route = routeIndex === null
+    ? undefined
+    : day.routes[routeIndex]
+
+  return (
+    <div className="space-y-6">
+      <section className="rounded-xl border border-slate-800 bg-panel p-5">
+        <div className="grid gap-5 md:grid-cols-2">
+          <label className="space-y-2">
+            <span className="text-sm text-slate-400">
+              Perfil de movilidad
+            </span>
+
+            <select
+              value={profileId}
+              onChange={e => {
+                setProfileId(e.target.value)
+                setRouteIndex(null)
+              }}
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3"
+            >
+              {profiles.map(([id, name]) => (
+                <option key={id} value={id}>{name}</option>
+              ))}
+            </select>
+          </label>
+
+          <label className="space-y-2">
+            <span className="text-sm text-slate-400">
+              Fecha analizada: {formatDate(day.date)}
+            </span>
+
+            <input
+              aria-label="Fecha de simulación"
+              type="range"
+              min={0}
+              max={days.length - 1}
+              value={dayIndex}
+              onChange={e => {
+                setDayIndex(Number(e.target.value))
+                setRouteIndex(null)
+              }}
+              className="w-full accent-emerald-500"
+            />
+          </label>
+        </div>
+      </section>
+
+      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <MetricCard
+          title="ARI general"
+          value={percentage(day.indicator.ari)}
+          description="Conectividad conservada"
+          icon={<Accessibility size={20} />}
+        />
+
+        <MetricCard
+          title="ARI esencial"
+          value={percentage(day.essentialDestinationIndicator.ari)}
+          description="Acceso a destinos esenciales"
+          icon={<Route size={20} />}
+        />
+
+        <MetricCard
+          title="Pares perdidos"
+          value={day.indicator.lostPairs}
+          description="Conexiones origen-destino perdidas"
+          icon={<AlertTriangle size={20} />}
+        />
+
+        <MetricCard
+          title="Tramos cerrados"
+          value={day.blockedSegmentIds.length}
+          description="Conexiones bloqueadas ese día"
+          icon={<Construction size={20} />}
+        />
+      </section>
+
+      <AriChart days={days} />
+
+      <InterventionTimeline scenario={scenario} />
+
+      <section className="grid gap-6 xl:grid-cols-[2fr_1fr]">
+        <div className="overflow-hidden rounded-xl border border-slate-800 bg-panel">
+          <h2 className="p-5 font-semibold">
+            Impacto territorial
+          </h2>
+
+          <div className="h-[500px]">
+            <NetworkMap
+              network={network}
+              blockedSegmentIds={day.blockedSegmentIds}
+              baselineSegmentIds={route?.baselineRoute.segmentIds ?? []}
+              impactedSegmentIds={route?.impactedRoute.segmentIds ?? []}
+            />
+          </div>
+
+          <div className="flex flex-wrap gap-4 p-4 text-xs">
+            <span className="text-orange-400">■ Tramo cerrado</span>
+            <span className="text-violet-400">● Ruta original</span>
+            <span className="text-emerald-400">◆ Ruta disponible</span>
+          </div>
+        </div>
+
+        <section className="rounded-xl border border-slate-800 bg-panel p-5">
+          <h2 className="font-semibold">
+            Destinos afectados
+          </h2>
+
+          <div className="mt-4 max-h-[450px] space-y-3 overflow-y-auto">
+            {day.routes
+              .map((item, index) => ({ item, index }))
+              .filter(({ item }) =>
+                item.isLost ||
+                (item.additionalDistanceMeters ?? 0) > 0
+              )
+              .map(({ item, index }) => (
+                <button
+                  key={`${item.originNodeId}-${item.destinationId}`}
+                  onClick={() => setRouteIndex(index)}
+                  aria-pressed={routeIndex === index}
+                  className={`w-full rounded-lg border p-4 text-left ${
+                    routeIndex === index
+                      ? 'border-sky-400 bg-sky-500/10'
+                      : 'border-slate-700'
+                  }`}
+                >
+                  <p className="font-medium">{item.destinationName}</p>
+
+                  {item.isEssential && (
+                    <p className="text-xs text-violet-400">
+                      Destino esencial
+                    </p>
+                  )}
+
+                  <p className={`mt-2 text-sm ${
+                    item.isLost ? 'text-red-400' : 'text-orange-400'
+                  }`}>
+                    {item.isLost
+                      ? 'Conectividad perdida'
+                      : `Desvío adicional: ${Math.round(item.additionalDistanceMeters ?? 0)} m`}
+                  </p>
+                </button>
+              ))}
+          </div>
+
+          {!day.routes.some(item =>
+            item.isLost ||
+            (item.additionalDistanceMeters ?? 0) > 0
+          ) && (
+            <p className="mt-4 text-sm text-slate-400">
+              No se detectaron pérdidas ni desvíos respecto de la red original.
+            </p>
+          )}
+        </section>
+      </section>
+
+      <section className="overflow-hidden rounded-xl border border-slate-800 bg-panel">
+        <h2 className="p-5 font-semibold">
+          Comparación de recorridos
+        </h2>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-slate-950/40 text-slate-400">
+              <tr>
+                <th className="p-3">Origen</th>
+                <th className="p-3">Destino</th>
+                <th className="p-3">Antes</th>
+                <th className="p-3">Durante</th>
+                <th className="p-3">Impacto</th>
+                <th className="p-3">Mapa</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {day.routes.map((item, index) => (
+                <tr
+                  key={`${item.originNodeId}-${item.destinationId}`}
+                  className="border-t border-slate-800"
+                >
+                  <td className="p-3">
+                    Nodo {network.nodes.findIndex(
+                      node => node.id === item.originNodeId
+                    ) + 1}
+                  </td>
+
+                  <td className="p-3">{item.destinationName}</td>
+
+                  <td className="p-3">
+                    {item.baselineRoute.distanceMeters === null
+                      ? 'Sin ruta'
+                      : `${Math.round(item.baselineRoute.distanceMeters)} m`}
+                  </td>
+
+                  <td className="p-3">
+                    {item.impactedRoute.distanceMeters === null
+                      ? 'Sin ruta'
+                      : `${Math.round(item.impactedRoute.distanceMeters)} m`}
+                  </td>
+
+                  <td className="p-3">
+                    {item.isLost
+                      ? 'Perdido'
+                      : !item.baselineRoute.isReachable
+                        ? 'Sin acceso original'
+                        : `+${Math.round(item.additionalDistanceMeters ?? 0)} m`}
+                  </td>
+
+                  <td className="p-3">
+                    <button
+                      aria-pressed={routeIndex === index}
+                      onClick={() => setRouteIndex(index)}
+                      className="text-emerald-400 underline"
+                    >
+                      Ver ruta
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <p className="text-xs text-slate-400">
+        ARI mide conectividad conservada, no certificación normativa
+        ni porcentaje de población accesible.
+      </p>
+    </div>
+  )
+}

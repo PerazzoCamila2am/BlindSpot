@@ -15,6 +15,8 @@ interface NetworkMapProps {
   network: UrbanNetwork
   selectedSegmentIds?: string[]
   blockedSegmentIds?: string[]
+  baselineSegmentIds?: string[]
+  impactedSegmentIds?: string[]
   onSegmentSelect?: (segmentId: string) => void
 }
 
@@ -42,6 +44,8 @@ export default function NetworkMap({
   network,
   selectedSegmentIds = [],
   blockedSegmentIds = [],
+  baselineSegmentIds = [],
+  impactedSegmentIds = [],
   onSegmentSelect
 }: NetworkMapProps) {
   const nodes = new Map(
@@ -75,9 +79,16 @@ export default function NetworkMap({
           segment.widthMeters === null ||
           segment.hasObstacle === null
 
+        const baseline = baselineSegmentIds.includes(segment.id)
+        const impacted = impactedSegmentIds.includes(segment.id)
+
         const color = blocked
           ? '#f97316'
-          : selected
+          : impacted
+            ? '#10b981'
+            : baseline
+              ? '#a78bfa'
+              : selected
             ? '#38bdf8'
             : unknown
               ? '#eab308'
@@ -92,7 +103,7 @@ export default function NetworkMap({
             ]}
             pathOptions={{
               color,
-              weight: selected || blocked ? 9 : 6,
+              weight: selected || blocked || baseline || impacted ? 9 : 6,
               opacity: 0.95,
               dashArray: blocked
                 ? '5 5'
@@ -164,3 +175,4 @@ export default function NetworkMap({
     </MapContainer>
   )
 }
+
