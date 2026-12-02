@@ -1,9 +1,11 @@
-using BlindSpot.Domain.ValueObjects;
+﻿using BlindSpot.Domain.ValueObjects;
 
 namespace BlindSpot.Domain.Entities;
 
 public sealed class PedestrianNode
 {
+    private PedestrianNode() { Coordinate = null!; }
+
     public Guid Id { get; private set; }
 
     public Guid ZoneId { get; private set; }
@@ -28,3 +30,4 @@ public sealed class PedestrianNode
         Coordinate = coordinate;
     }
 }
+

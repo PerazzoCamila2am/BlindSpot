@@ -1,9 +1,11 @@
-using BlindSpot.Domain.Enums;
+﻿using BlindSpot.Domain.Enums;
 
 namespace BlindSpot.Domain.Entities;
 
 public sealed class Destination
 {
+    private Destination() { Name = null!; }
+
     public Guid Id { get; private set; }
 
     public Guid ZoneId { get; private set; }
@@ -38,3 +40,4 @@ public sealed class Destination
         IsEssential = isEssential;
     }
 }
+

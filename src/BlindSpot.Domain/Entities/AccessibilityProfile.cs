@@ -1,9 +1,11 @@
-using BlindSpot.Domain.Enums;
+﻿using BlindSpot.Domain.Enums;
 
 namespace BlindSpot.Domain.Entities;
 
 public sealed class AccessibilityProfile
 {
+    private AccessibilityProfile() { Name = null!; }
+
     public Guid Id { get; private set; }
 
     public string Name { get; private set; }
@@ -72,3 +74,4 @@ public sealed class AccessibilityProfile
         RequiresStableSurface = requiresStableSurface;
     }
 }
+

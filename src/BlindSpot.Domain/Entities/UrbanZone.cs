@@ -1,7 +1,9 @@
-namespace BlindSpot.Domain.Entities;
+﻿namespace BlindSpot.Domain.Entities;
 
 public sealed class UrbanZone
 {
+    private UrbanZone() { Name = null!; City = null!; Country = null!; }
+
     public Guid Id { get; private set; }
 
     public string Name { get; private set; }
@@ -23,3 +25,4 @@ public sealed class UrbanZone
         Country = country.Trim();
     }
 }
+
