@@ -14,6 +14,8 @@ import DashboardPage from './pages/DashboardPage'
 import NetworkPage from './pages/NetworkPage'
 import ScenariosPage from './pages/ScenariosPage'
 import SimulationsPage from './pages/SimulationsPage'
+import OptimizationPage from './pages/OptimizationPage'
+import SettingsPage from './pages/SettingsPage'
 
 function PendingPage({ title }: { title: string }) {
   return (
@@ -71,12 +73,12 @@ function ApplicationLayout() {
 
             <Route
               path="/optimization"
-              element={<PendingPage title="Optimizacion" />}
+              element={<OptimizationPage />}
             />
 
             <Route
               path="/settings"
-              element={<PendingPage title="Configuracion" />}
+              element={<SettingsPage />}
             />
 
             <Route
@@ -97,4 +99,6 @@ export default function App() {
     </BrowserRouter>
   )
 }
+
+
 

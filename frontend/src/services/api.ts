@@ -5,7 +5,8 @@ import type {
   MobilityProfile,
   Scenario,
   CreateScenarioRequest,
-  SimulationResult
+  SimulationResult,
+  OptimizationResponse
 } from '../types/blindspot'
 
 const api = axios.create({
@@ -17,6 +18,25 @@ const api = axios.create({
 })
 
 export const blindspotApi = {
+  async optimizeScenario(
+    scenarioId: string,
+    profileIds: string[],
+    originNodeIds: string[],
+    timeLimitSeconds = 15
+  ): Promise<OptimizationResponse> {
+    const response = await api.post<OptimizationResponse>(
+      `/scenarios/${scenarioId}/optimize`,
+      {
+        profileIds,
+        originNodeIds,
+        timeLimitSeconds
+      },
+      { timeout: 120000 }
+    )
+
+    return response.data
+  },
+
   async getZones(): Promise<Zone[]> {
     const response = await api.get<Zone[]>('/zones')
     return response.data
@@ -56,3 +76,4 @@ export const blindspotApi = {
     return response.data
   }
 }
+
