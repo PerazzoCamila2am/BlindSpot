@@ -22,6 +22,8 @@ public static class DependencyInjection
             IUrbanNetworkRepository,
             UrbanNetworkRepository>();
 
+        services.AddScoped<DatabaseSeeder>();
+
         return services;
     }
 }
