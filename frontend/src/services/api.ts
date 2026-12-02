@@ -1,0 +1,58 @@
+﻿import axios from 'axios'
+import type {
+  Zone,
+  UrbanNetwork,
+  MobilityProfile,
+  Scenario,
+  CreateScenarioRequest,
+  SimulationResult
+} from '../types/blindspot'
+
+const api = axios.create({
+  baseURL: '/api',
+  timeout: 30000,
+  headers: {
+    'Content-Type': 'application/json'
+  }
+})
+
+export const blindspotApi = {
+  async getZones(): Promise<Zone[]> {
+    const response = await api.get<Zone[]>('/zones')
+    return response.data
+  },
+
+  async getNetwork(zoneId: string): Promise<UrbanNetwork> {
+    const response = await api.get<UrbanNetwork>(
+      `/zones/${zoneId}/network`
+    )
+    return response.data
+  },
+
+  async getProfiles(): Promise<MobilityProfile[]> {
+    const response = await api.get<MobilityProfile[]>('/profiles')
+    return response.data
+  },
+
+  async getScenarios(): Promise<Scenario[]> {
+    const response = await api.get<Scenario[]>('/scenarios')
+    return response.data
+  },
+
+  async createScenario(data: CreateScenarioRequest): Promise<Scenario> {
+    const response = await api.post<Scenario>('/scenarios', data)
+    return response.data
+  },
+
+  async simulateScenario(
+    scenarioId: string,
+    profileIds: string[],
+    originNodeIds: string[]
+  ): Promise<SimulationResult> {
+    const response = await api.post<SimulationResult>(
+      `/scenarios/${scenarioId}/simulate`,
+      { profileIds, originNodeIds }
+    )
+    return response.data
+  }
+}
