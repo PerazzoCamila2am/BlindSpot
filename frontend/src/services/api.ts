@@ -1,4 +1,5 @@
-﻿import axios from 'axios'
+﻿import type { CriticalSegment } from '../types/blindspot'
+import axios from 'axios'
 import type {
   Zone,
   UrbanNetwork,
@@ -18,18 +19,34 @@ const api = axios.create({
 })
 
 export const blindspotApi = {
+  async getCriticalSegments(
+    zoneId: string,
+    profileIds: string[],
+    originNodeIds: string[]
+  ): Promise<CriticalSegment[]> {
+    const response = await api.post<CriticalSegment[]>(
+      `/zones/${zoneId}/critical-segments`,
+      { profileIds, originNodeIds },
+      { timeout: 120000 }
+    )
+
+    return response.data
+  },
+
   async optimizeScenario(
     scenarioId: string,
     profileIds: string[],
     originNodeIds: string[],
-    timeLimitSeconds = 15
+    timeLimitSeconds = 15,
+    analysisMode = 'Verified'
   ): Promise<OptimizationResponse> {
     const response = await api.post<OptimizationResponse>(
       `/scenarios/${scenarioId}/optimize`,
       {
         profileIds,
         originNodeIds,
-        timeLimitSeconds
+        timeLimitSeconds,
+        analysisMode
       },
       { timeout: 120000 }
     )
@@ -67,13 +84,17 @@ export const blindspotApi = {
   async simulateScenario(
     scenarioId: string,
     profileIds: string[],
-    originNodeIds: string[]
+    originNodeIds: string[],
+    analysisMode = 'Verified'
   ): Promise<SimulationResult> {
     const response = await api.post<SimulationResult>(
       `/scenarios/${scenarioId}/simulate`,
-      { profileIds, originNodeIds }
+      { profileIds, originNodeIds, analysisMode }
     )
     return response.data
   }
 }
+
+
+
 

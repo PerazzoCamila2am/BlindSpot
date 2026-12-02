@@ -1,4 +1,5 @@
-﻿using BlindSpot.Application.Abstractions.Optimization;
+﻿using BlindSpot.Domain.Enums;
+using BlindSpot.Application.Abstractions.Optimization;
 using BlindSpot.Application.Abstractions.Persistence;
 using BlindSpot.Application.Common;
 using BlindSpot.Application.Features.Optimizations.DTOs;
@@ -25,6 +26,10 @@ public sealed class OptimizeScenarioQueryValidator
 
         When(x => x.Data is not null, () =>
         {
+            RuleFor(x => x.Data.AnalysisMode)
+                .Must(mode => mode is "Verified" or "Exploratory")
+                .WithMessage("Invalid analysis mode.");
+
             RuleFor(x => x.Data.ProfileIds)
                 .NotEmpty()
                 .Must(ids =>
@@ -178,7 +183,8 @@ public sealed class OptimizeScenarioQueryHandler
             scenario,
             selectedProfiles,
             request.Data.OriginNodeIds,
-            cancellationToken);
+            cancellationToken,
+            Enum.Parse<AnalysisMode>(request.Data.AnalysisMode));
 
         var originalMetrics =
             OptimizationCostCalculator.CalculateMetrics(
@@ -191,7 +197,8 @@ public sealed class OptimizeScenarioQueryHandler
                 works,
                 selectedProfiles,
                 request.Data.OriginNodeIds,
-                cancellationToken);
+            cancellationToken,
+            Enum.Parse<AnalysisMode>(request.Data.AnalysisMode));
 
         var problem = new ScheduleOptimizationProblem(
             horizon,
@@ -264,7 +271,8 @@ public sealed class OptimizeScenarioQueryHandler
             alternative,
             selectedProfiles,
             request.Data.OriginNodeIds,
-            cancellationToken);
+            cancellationToken,
+            Enum.Parse<AnalysisMode>(request.Data.AnalysisMode));
 
         var optimizedMetrics =
             OptimizationCostCalculator.CalculateMetrics(
@@ -309,3 +317,4 @@ public sealed class OptimizeScenarioQueryHandler
             new Error(code, message));
     }
 }
+

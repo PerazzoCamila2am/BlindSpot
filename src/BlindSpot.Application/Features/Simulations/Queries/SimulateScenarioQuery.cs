@@ -1,4 +1,5 @@
-﻿using BlindSpot.Application.Abstractions.Persistence;
+﻿using BlindSpot.Domain.Enums;
+using BlindSpot.Application.Abstractions.Persistence;
 using BlindSpot.Application.Common;
 using BlindSpot.Application.Features.Simulations.DTOs;
 using BlindSpot.Domain.Services;
@@ -24,6 +25,10 @@ public sealed class SimulateScenarioQueryValidator
 
         When(x => x.Data is not null, () =>
         {
+            RuleFor(x => x.Data.AnalysisMode)
+                .Must(mode => mode is "Verified" or "Exploratory")
+                .WithMessage("Invalid analysis mode.");
+
             RuleFor(x => x.Data.ProfileIds)
                 .NotEmpty()
                 .Must(ids =>
@@ -144,8 +149,10 @@ public sealed class SimulateScenarioQueryHandler
             scenario,
             selectedProfiles,
             request.Data.OriginNodeIds,
-            cancellationToken);
+            cancellationToken,
+            Enum.Parse<AnalysisMode>(request.Data.AnalysisMode));
 
         return Result<ScenarioSimulationResult>.Success(result);
     }
 }
+

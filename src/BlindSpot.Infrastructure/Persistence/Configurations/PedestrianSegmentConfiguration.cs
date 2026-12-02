@@ -1,4 +1,4 @@
-using BlindSpot.Domain.Entities;
+﻿using BlindSpot.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -20,6 +20,13 @@ public sealed class PedestrianSegmentConfiguration
                 "ck_segment_different_nodes",
                 "\"FromNodeId\" <> \"ToNodeId\"");
         });
+
+        builder.Property(x => x.StreetName)
+            .HasMaxLength(250);
+
+        builder.Property(x => x.OsmWayId);
+
+        builder.Property(x => x.IsEstimatedGeometry);
 
         builder.HasKey(x => x.Id);
 
@@ -94,3 +101,4 @@ public sealed class PedestrianSegmentConfiguration
         builder.HasIndex(x => x.ZoneId);
     }
 }
+

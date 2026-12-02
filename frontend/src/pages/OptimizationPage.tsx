@@ -1,4 +1,8 @@
-﻿import { useState } from 'react'
+﻿import OriginSelector from '../features/simulation/OriginSelector'
+import AnalysisModeSelector from '../features/simulation/AnalysisModeSelector'
+import type { AnalysisMode } from '../features/simulation/AnalysisModeSelector'
+
+import { useState } from 'react'
 import { isAxiosError } from 'axios'
 import {
   BrainCircuit,
@@ -31,6 +35,9 @@ export default function OptimizationPage() {
   const [scenarioId, setScenarioId] = useState('')
   const [profileIds, setProfileIds] = useState<string[] | null>(null)
   const [timeLimit, setTimeLimit] = useState(15)
+
+  const [originIds, setOriginIds] = useState<string[]>([])
+  const [analysisMode, setAnalysisMode] = useState<AnalysisMode>('Verified')
 
   const [running, setRunning] = useState(false)
   const [message, setMessage] = useState('')
@@ -76,8 +83,8 @@ export default function OptimizationPage() {
       return
     }
 
-    if (network.nodes.length > 50) {
-      setMessage('Se admiten hasta 50 nodos de origen.')
+    if (originIds.length === 0 || originIds.length > 50) {
+      setMessage('Seleccioná entre 1 y 50 nodos de origen.')
       return
     }
 
@@ -92,8 +99,9 @@ export default function OptimizationPage() {
       const response = await blindspotApi.optimizeScenario(
         selectedScenario.id,
         selectedProfiles,
-        network.nodes.map(node => node.id),
-        timeLimit
+        originIds,
+        timeLimit,
+        analysisMode
       )
 
       setResultScenario(selectedScenario)
@@ -179,6 +187,19 @@ export default function OptimizationPage() {
             ))}
           </select>
         </label>
+
+        <OriginSelector
+          network={network}
+          selected={originIds}
+          onChange={setOriginIds}
+          disabled={running}
+        />
+
+        <AnalysisModeSelector
+          mode={analysisMode}
+          onChange={setAnalysisMode}
+          disabled={running}
+        />
 
         <fieldset>
           <legend className="mb-3 text-sm">
@@ -304,3 +325,4 @@ export default function OptimizationPage() {
     </div>
   )
 }
+

@@ -1,4 +1,5 @@
-﻿import { useState } from 'react'
+﻿const CriticalSegmentsPage = lazy(() => import('./pages/CriticalSegmentsPage'))
+import { useState, lazy, Suspense } from 'react'
 import {
   BrowserRouter,
   Routes,
@@ -10,12 +11,12 @@ import { Construction } from 'lucide-react'
 
 import Sidebar from './components/layout/Sidebar'
 import Header from './components/layout/Header'
-import DashboardPage from './pages/DashboardPage'
-import NetworkPage from './pages/NetworkPage'
-import ScenariosPage from './pages/ScenariosPage'
-import SimulationsPage from './pages/SimulationsPage'
-import OptimizationPage from './pages/OptimizationPage'
-import SettingsPage from './pages/SettingsPage'
+const DashboardPage = lazy(() => import('./pages/DashboardPage'))
+const NetworkPage = lazy(() => import('./pages/NetworkPage'))
+const ScenariosPage = lazy(() => import('./pages/ScenariosPage'))
+const SimulationsPage = lazy(() => import('./pages/SimulationsPage'))
+const OptimizationPage = lazy(() => import('./pages/OptimizationPage'))
+const SettingsPage = lazy(() => import('./pages/SettingsPage'))
 
 function PendingPage({ title }: { title: string }) {
   return (
@@ -34,6 +35,7 @@ function PendingPage({ title }: { title: string }) {
 }
 
 const titles: Record<string, string> = {
+  '/critical': 'Puntos críticos',
   '/': 'Dashboard',
   '/network': 'Red urbana',
   '/scenarios': 'Escenarios',
@@ -57,7 +59,7 @@ function ApplicationLayout() {
         <Header title={titles[location.pathname] ?? 'BlindSpot'} />
 
         <main className="p-6">
-          <Routes>
+          <Suspense fallback={<p role="status">Cargando módulo...</p>}><Routes><Route path="/critical" element={<CriticalSegmentsPage />} />
             <Route path="/" element={<DashboardPage />} />
             <Route path="/network" element={<NetworkPage />} />
 
@@ -85,7 +87,7 @@ function ApplicationLayout() {
               path="*"
               element={<PendingPage title="Pagina no encontrada" />}
             />
-          </Routes>
+          </Routes></Suspense>
         </main>
       </div>
     </div>
@@ -99,6 +101,8 @@ export default function App() {
     </BrowserRouter>
   )
 }
+
+
 
 
 

@@ -1,0 +1,1593 @@
+{
+    "features":  [
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  "Ricardone",
+                                            "footway":  null,
+                                            "osmId":  "23765583",
+                                            "highway":  "residential",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6427503,
+                                                                  -32.9474531
+                                                              ],
+                                                              [
+                                                                  -60.6413593,
+                                                                  -32.9477025
+                                                              ],
+                                                              [
+                                                                  -60.640591,
+                                                                  -32.9478402
+                                                              ],
+                                                              [
+                                                                  -60.6400276,
+                                                                  -32.9479412
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  "Ingeniero Araya",
+                                            "footway":  null,
+                                            "osmId":  "23765692",
+                                            "highway":  "residential",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.640591,
+                                                                  -32.9478402
+                                                              ],
+                                                              [
+                                                                  -60.6407908,
+                                                                  -32.9486913
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "paving_stones",
+                                            "name":  "Peatonal Córdoba",
+                                            "footway":  null,
+                                            "osmId":  "23765738",
+                                            "highway":  "pedestrian",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6352351,
+                                                                  -32.9470695
+                                                              ],
+                                                              [
+                                                                  -60.6360929,
+                                                                  -32.94688
+                                                              ],
+                                                              [
+                                                                  -60.6367085,
+                                                                  -32.946744
+                                                              ],
+                                                              [
+                                                                  -60.6381927,
+                                                                  -32.9464518
+                                                              ],
+                                                              [
+                                                                  -60.639589,
+                                                                  -32.9461704
+                                                              ],
+                                                              [
+                                                                  -60.6403767,
+                                                                  -32.9460289
+                                                              ],
+                                                              [
+                                                                  -60.6409451,
+                                                                  -32.9459267
+                                                              ],
+                                                              [
+                                                                  -60.6422835,
+                                                                  -32.9456852
+                                                              ],
+                                                              [
+                                                                  -60.6423307,
+                                                                  -32.9456767
+                                                              ],
+                                                              [
+                                                                  -60.6423692,
+                                                                  -32.9456701
+                                                              ],
+                                                              [
+                                                                  -60.6430731,
+                                                                  -32.94555
+                                                              ],
+                                                              [
+                                                                  -60.6437391,
+                                                                  -32.9454364
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  "San Luis",
+                                            "footway":  null,
+                                            "osmId":  "122827537",
+                                            "highway":  "residential",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6415602,
+                                                                  -32.9485507
+                                                              ],
+                                                              [
+                                                                  -60.6407908,
+                                                                  -32.9486913
+                                                              ],
+                                                              [
+                                                                  -60.6402415,
+                                                                  -32.9487917
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  "San Luis",
+                                            "footway":  null,
+                                            "osmId":  "122827572",
+                                            "highway":  "residential",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6429694,
+                                                                  -32.9482931
+                                                              ],
+                                                              [
+                                                                  -60.6429075,
+                                                                  -32.9483044
+                                                              ],
+                                                              [
+                                                                  -60.6426514,
+                                                                  -32.9483512
+                                                              ],
+                                                              [
+                                                                  -60.6425893,
+                                                                  -32.9483626
+                                                              ],
+                                                              [
+                                                                  -60.6425271,
+                                                                  -32.9483739
+                                                              ],
+                                                              [
+                                                                  -60.642465,
+                                                                  -32.9483853
+                                                              ],
+                                                              [
+                                                                  -60.6424029,
+                                                                  -32.9483967
+                                                              ],
+                                                              [
+                                                                  -60.6423408,
+                                                                  -32.948408
+                                                              ],
+                                                              [
+                                                                  -60.6422774,
+                                                                  -32.9484196
+                                                              ],
+                                                              [
+                                                                  -60.6421849,
+                                                                  -32.9484365
+                                                              ],
+                                                              [
+                                                                  -60.6421362,
+                                                                  -32.9484454
+                                                              ],
+                                                              [
+                                                                  -60.6420874,
+                                                                  -32.9484543
+                                                              ],
+                                                              [
+                                                                  -60.6420387,
+                                                                  -32.9484632
+                                                              ],
+                                                              [
+                                                                  -60.6419899,
+                                                                  -32.9484721
+                                                              ],
+                                                              [
+                                                                  -60.6419412,
+                                                                  -32.9484811
+                                                              ],
+                                                              [
+                                                                  -60.6418924,
+                                                                  -32.94849
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "paving_stones",
+                                            "name":  null,
+                                            "footway":  "sidewalk",
+                                            "osmId":  "188156390",
+                                            "highway":  "footway",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6419418,
+                                                                  -32.9490533
+                                                              ],
+                                                              [
+                                                                  -60.6422977,
+                                                                  -32.9489894
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "paving_stones",
+                                            "name":  null,
+                                            "footway":  "sidewalk",
+                                            "osmId":  "188156394",
+                                            "highway":  "footway",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6428035,
+                                                                  -32.9485651
+                                                              ],
+                                                              [
+                                                                  -60.6428847,
+                                                                  -32.9488841
+                                                              ],
+                                                              [
+                                                                  -60.6429741,
+                                                                  -32.9492351
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  "Entre Ríos",
+                                            "footway":  null,
+                                            "osmId":  "228413031",
+                                            "highway":  "secondary",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6415602,
+                                                                  -32.9485507
+                                                              ],
+                                                              [
+                                                                  -60.64181,
+                                                                  -32.9494869
+                                                              ],
+                                                              [
+                                                                  -60.6418206,
+                                                                  -32.9495266
+                                                              ],
+                                                              [
+                                                                  -60.6418515,
+                                                                  -32.9496493
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  "Corrientes",
+                                            "footway":  null,
+                                            "osmId":  "238685100",
+                                            "highway":  "secondary",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6430101,
+                                                                  -32.9484581
+                                                              ],
+                                                              [
+                                                                  -60.6429694,
+                                                                  -32.9482931
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "paving_stones",
+                                            "name":  null,
+                                            "footway":  "sidewalk",
+                                            "osmId":  "252291592",
+                                            "highway":  "footway",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6424279,
+                                                                  -32.9488686
+                                                              ],
+                                                              [
+                                                                  -60.6424501,
+                                                                  -32.9488736
+                                                              ],
+                                                              [
+                                                                  -60.6424707,
+                                                                  -32.9488821
+                                                              ],
+                                                              [
+                                                                  -60.6424957,
+                                                                  -32.9488997
+                                                              ],
+                                                              [
+                                                                  -60.6425139,
+                                                                  -32.9489226
+                                                              ],
+                                                              [
+                                                                  -60.6425237,
+                                                                  -32.9489488
+                                                              ],
+                                                              [
+                                                                  -60.6425249,
+                                                                  -32.9489722
+                                                              ],
+                                                              [
+                                                                  -60.642519299999996,
+                                                                  -32.9489952
+                                                              ],
+                                                              [
+                                                                  -60.6425073,
+                                                                  -32.9490164
+                                                              ],
+                                                              [
+                                                                  -60.6424934,
+                                                                  -32.9490314
+                                                              ],
+                                                              [
+                                                                  -60.6424763,
+                                                                  -32.9490438
+                                                              ],
+                                                              [
+                                                                  -60.6424566,
+                                                                  -32.9490532
+                                                              ],
+                                                              [
+                                                                  -60.6424308,
+                                                                  -32.94906
+                                                              ],
+                                                              [
+                                                                  -60.6424003,
+                                                                  -32.9490613
+                                                              ],
+                                                              [
+                                                                  -60.6423704,
+                                                                  -32.9490559
+                                                              ],
+                                                              [
+                                                                  -60.6423433,
+                                                                  -32.9490442
+                                                              ],
+                                                              [
+                                                                  -60.6423231,
+                                                                  -32.9490291
+                                                              ],
+                                                              [
+                                                                  -60.6423076,
+                                                                  -32.9490105
+                                                              ],
+                                                              [
+                                                                  -60.6422977,
+                                                                  -32.9489894
+                                                              ],
+                                                              [
+                                                                  -60.6422938,
+                                                                  -32.9489628
+                                                              ],
+                                                              [
+                                                                  -60.6422987,
+                                                                  -32.9489364
+                                                              ],
+                                                              [
+                                                                  -60.6423121,
+                                                                  -32.9489121
+                                                              ],
+                                                              [
+                                                                  -60.64233,
+                                                                  -32.948894
+                                                              ],
+                                                              [
+                                                                  -60.6423525,
+                                                                  -32.94888
+                                                              ],
+                                                              [
+                                                                  -60.6423784,
+                                                                  -32.948871
+                                                              ],
+                                                              [
+                                                                  -60.642405,
+                                                                  -32.9488675
+                                                              ],
+                                                              [
+                                                                  -60.6424279,
+                                                                  -32.9488686
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "paving_stones",
+                                            "name":  null,
+                                            "footway":  "sidewalk",
+                                            "osmId":  "252291595",
+                                            "highway":  "footway",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6424707,
+                                                                  -32.9488821
+                                                              ],
+                                                              [
+                                                                  -60.6427053,
+                                                                  -32.9485826
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "paving_stones",
+                                            "name":  null,
+                                            "footway":  "sidewalk",
+                                            "osmId":  "252291598",
+                                            "highway":  "footway",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6425237,
+                                                                  -32.9489488
+                                                              ],
+                                                              [
+                                                                  -60.6428847,
+                                                                  -32.9488841
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "paving_stones",
+                                            "name":  null,
+                                            "footway":  "sidewalk",
+                                            "osmId":  "252291600",
+                                            "highway":  "footway",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6423121,
+                                                                  -32.9489121
+                                                              ],
+                                                              [
+                                                                  -60.6419471,
+                                                                  -32.9487178
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  "San Luis",
+                                            "footway":  null,
+                                            "osmId":  "256732625",
+                                            "highway":  "residential",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6443776,
+                                                                  -32.9480357
+                                                              ],
+                                                              [
+                                                                  -60.6429694,
+                                                                  -32.9482931
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  "Rioja",
+                                            "footway":  null,
+                                            "osmId":  "304692535",
+                                            "highway":  "residential",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6426087,
+                                                                  -32.946863
+                                                              ],
+                                                              [
+                                                                  -60.6433574,
+                                                                  -32.9467281
+                                                              ],
+                                                              [
+                                                                  -60.6440183,
+                                                                  -32.946609
+                                                              ],
+                                                              [
+                                                                  -60.6453839,
+                                                                  -32.9463629
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  null,
+                                            "name":  null,
+                                            "footway":  null,
+                                            "osmId":  "304751867",
+                                            "highway":  "service",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6426998,
+                                                                  -32.946243
+                                                              ],
+                                                              [
+                                                                  -60.6426746,
+                                                                  -32.946153
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  null,
+                                            "name":  null,
+                                            "footway":  null,
+                                            "osmId":  "304751869",
+                                            "highway":  "service",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6438587,
+                                                                  -32.9459431
+                                                              ],
+                                                              [
+                                                                  -60.6437727,
+                                                                  -32.9459583
+                                                              ],
+                                                              [
+                                                                  -60.6436948,
+                                                                  -32.9459721
+                                                              ],
+                                                              [
+                                                                  -60.6431838,
+                                                                  -32.9460628
+                                                              ],
+                                                              [
+                                                                  -60.6426746,
+                                                                  -32.946153
+                                                              ],
+                                                              [
+                                                                  -60.642588,
+                                                                  -32.9461684
+                                                              ],
+                                                              [
+                                                                  -60.6424526,
+                                                                  -32.9461924
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  null,
+                                            "name":  null,
+                                            "footway":  null,
+                                            "osmId":  "304751871",
+                                            "highway":  "service",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6424733,
+                                                                  -32.9462853
+                                                              ],
+                                                              [
+                                                                  -60.6426125,
+                                                                  -32.9462593
+                                                              ],
+                                                              [
+                                                                  -60.6426998,
+                                                                  -32.946243
+                                                              ],
+                                                              [
+                                                                  -60.6432062,
+                                                                  -32.9461485
+                                                              ],
+                                                              [
+                                                                  -60.6437123,
+                                                                  -32.946054
+                                                              ],
+                                                              [
+                                                                  -60.6437949,
+                                                                  -32.9460386
+                                                              ],
+                                                              [
+                                                                  -60.6438779,
+                                                                  -32.9460232
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  "Bartolomé Mitre",
+                                            "footway":  null,
+                                            "osmId":  "307020804",
+                                            "highway":  "residential",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6402415,
+                                                                  -32.9487917
+                                                              ],
+                                                              [
+                                                                  -60.6402301,
+                                                                  -32.9487462
+                                                              ],
+                                                              [
+                                                                  -60.6400276,
+                                                                  -32.9479412
+                                                              ],
+                                                              [
+                                                                  -60.6398905,
+                                                                  -32.947396
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "paving_stones",
+                                            "name":  null,
+                                            "footway":  "sidewalk",
+                                            "osmId":  "316470845",
+                                            "highway":  "footway",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6416486,
+                                                                  -32.9485345
+                                                              ],
+                                                              [
+                                                                  -60.6416694,
+                                                                  -32.9486156
+                                                              ],
+                                                              [
+                                                                  -60.6417065,
+                                                                  -32.9487606
+                                                              ],
+                                                              [
+                                                                  -60.6418776,
+                                                                  -32.9494289
+                                                              ],
+                                                              [
+                                                                  -60.6419127,
+                                                                  -32.949566
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "paving_stones",
+                                            "name":  null,
+                                            "footway":  "sidewalk",
+                                            "osmId":  "316470848",
+                                            "highway":  "footway",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6418595,
+                                                                  -32.9487334
+                                                              ],
+                                                              [
+                                                                  -60.6419418,
+                                                                  -32.9490533
+                                                              ],
+                                                              [
+                                                                  -60.642029,
+                                                                  -32.9494021
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "paving_stones",
+                                            "name":  null,
+                                            "footway":  "sidewalk",
+                                            "osmId":  "316470851",
+                                            "highway":  "footway",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6429075,
+                                                                  -32.9483044
+                                                              ],
+                                                              [
+                                                                  -60.6429281,
+                                                                  -32.9483899
+                                                              ],
+                                                              [
+                                                                  -60.6429634,
+                                                                  -32.9485366
+                                                              ],
+                                                              [
+                                                                  -60.6431252,
+                                                                  -32.9492084
+                                                              ],
+                                                              [
+                                                                  -60.6431338,
+                                                                  -32.9492449
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "paving_stones",
+                                            "name":  null,
+                                            "footway":  "sidewalk",
+                                            "osmId":  "316470852",
+                                            "highway":  "footway",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6429634,
+                                                                  -32.9485366
+                                                              ],
+                                                              [
+                                                                  -60.6428035,
+                                                                  -32.9485651
+                                                              ],
+                                                              [
+                                                                  -60.6427053,
+                                                                  -32.9485826
+                                                              ],
+                                                              [
+                                                                  -60.642349,
+                                                                  -32.9486461
+                                                              ],
+                                                              [
+                                                                  -60.6423363,
+                                                                  -32.9486484
+                                                              ],
+                                                              [
+                                                                  -60.6423228,
+                                                                  -32.9486508
+                                                              ],
+                                                              [
+                                                                  -60.6419471,
+                                                                  -32.9487178
+                                                              ],
+                                                              [
+                                                                  -60.6418595,
+                                                                  -32.9487334
+                                                              ],
+                                                              [
+                                                                  -60.6417065,
+                                                                  -32.9487606
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  "Bartolomé Mitre",
+                                            "footway":  null,
+                                            "osmId":  "322479720",
+                                            "highway":  "residential",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6404961,
+                                                                  -32.9499007
+                                                              ],
+                                                              [
+                                                                  -60.6403988,
+                                                                  -32.949477
+                                                              ],
+                                                              [
+                                                                  -60.6402415,
+                                                                  -32.9487917
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  "Entre Ríos",
+                                            "footway":  null,
+                                            "osmId":  "322479740",
+                                            "highway":  "secondary",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6413593,
+                                                                  -32.9477025
+                                                              ],
+                                                              [
+                                                                  -60.6414349,
+                                                                  -32.9480215
+                                                              ],
+                                                              [
+                                                                  -60.6415602,
+                                                                  -32.9485507
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  null,
+                                            "name":  "1992",
+                                            "footway":  null,
+                                            "osmId":  "326399059",
+                                            "highway":  "platform",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6428082,
+                                                                  -32.9484245
+                                                              ],
+                                                              [
+                                                                  -60.6427449,
+                                                                  -32.9484358
+                                                              ],
+                                                              [
+                                                                  -60.6426816,
+                                                                  -32.9484471
+                                                              ],
+                                                              [
+                                                                  -60.6426183,
+                                                                  -32.9484584
+                                                              ],
+                                                              [
+                                                                  -60.6425551,
+                                                                  -32.9484697
+                                                              ],
+                                                              [
+                                                                  -60.6424918,
+                                                                  -32.948481
+                                                              ],
+                                                              [
+                                                                  -60.6424285,
+                                                                  -32.9484923
+                                                              ],
+                                                              [
+                                                                  -60.6423652,
+                                                                  -32.9485036
+                                                              ],
+                                                              [
+                                                                  -60.6423019,
+                                                                  -32.9485149
+                                                              ],
+                                                              [
+                                                                  -60.6422134,
+                                                                  -32.9485307
+                                                              ],
+                                                              [
+                                                                  -60.6421638,
+                                                                  -32.9485395
+                                                              ],
+                                                              [
+                                                                  -60.6421143,
+                                                                  -32.9485484
+                                                              ],
+                                                              [
+                                                                  -60.6420647,
+                                                                  -32.9485573
+                                                              ],
+                                                              [
+                                                                  -60.6420151,
+                                                                  -32.9485661
+                                                              ],
+                                                              [
+                                                                  -60.6419655,
+                                                                  -32.948575
+                                                              ],
+                                                              [
+                                                                  -60.641916,
+                                                                  -32.9485838
+                                                              ],
+                                                              [
+                                                                  -60.6418664,
+                                                                  -32.9485927
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  null,
+                                            "name":  null,
+                                            "footway":  null,
+                                            "osmId":  "335277080",
+                                            "highway":  "service",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6427084,
+                                                                  -32.9472786
+                                                              ],
+                                                              [
+                                                                  -60.6428306,
+                                                                  -32.9472581
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  null,
+                                            "footway":  null,
+                                            "osmId":  "353967359",
+                                            "highway":  "service",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6428306,
+                                                                  -32.9472581
+                                                              ],
+                                                              [
+                                                                  -60.6434761,
+                                                                  -32.94715
+                                                              ],
+                                                              [
+                                                                  -60.643383,
+                                                                  -32.946819
+                                                              ],
+                                                              [
+                                                                  -60.6433574,
+                                                                  -32.9467281
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  "San Luis",
+                                            "footway":  null,
+                                            "osmId":  "386273053",
+                                            "highway":  "residential",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6402415,
+                                                                  -32.9487917
+                                                              ],
+                                                              [
+                                                                  -60.6388307,
+                                                                  -32.949043
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "paving_stones",
+                                            "name":  null,
+                                            "footway":  "sidewalk",
+                                            "osmId":  "432302042",
+                                            "highway":  "footway",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6422774,
+                                                                  -32.9484196
+                                                              ],
+                                                              [
+                                                                  -60.6423019,
+                                                                  -32.9485149
+                                                              ],
+                                                              [
+                                                                  -60.6423103,
+                                                                  -32.9485474
+                                                              ],
+                                                              [
+                                                                  -60.6423363,
+                                                                  -32.9486484
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  "Bartolomé Mitre",
+                                            "footway":  null,
+                                            "osmId":  "441312620",
+                                            "highway":  "residential",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6398905,
+                                                                  -32.947396
+                                                              ],
+                                                              [
+                                                                  -60.6397225,
+                                                                  -32.946775
+                                                              ],
+                                                              [
+                                                                  -60.6396883,
+                                                                  -32.9466133
+                                                              ],
+                                                              [
+                                                                  -60.6396297,
+                                                                  -32.9463357
+                                                              ],
+                                                              [
+                                                                  -60.639589,
+                                                                  -32.9461704
+                                                              ],
+                                                              [
+                                                                  -60.6394083,
+                                                                  -32.9454358
+                                                              ],
+                                                              [
+                                                                  -60.639269,
+                                                                  -32.9448694
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "paving_stones",
+                                            "name":  "Sarmiento",
+                                            "footway":  null,
+                                            "osmId":  "441312622",
+                                            "highway":  "living_street",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6378673,
+                                                                  -32.9451302
+                                                              ],
+                                                              [
+                                                                  -60.6381927,
+                                                                  -32.9464518
+                                                              ],
+                                                              [
+                                                                  -60.638333,
+                                                                  -32.9470226
+                                                              ],
+                                                              [
+                                                                  -60.6384945,
+                                                                  -32.9476796
+                                                              ],
+                                                              [
+                                                                  -60.6386226,
+                                                                  -32.9481991
+                                                              ],
+                                                              [
+                                                                  -60.6388307,
+                                                                  -32.949043
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "paving_stones",
+                                            "name":  null,
+                                            "footway":  "sidewalk",
+                                            "osmId":  "449572101",
+                                            "highway":  "footway",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.642349,
+                                                                  -32.9486461
+                                                              ],
+                                                              [
+                                                                  -60.642405,
+                                                                  -32.9488675
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "paving_stones",
+                                            "name":  null,
+                                            "footway":  "sidewalk",
+                                            "osmId":  "449572102",
+                                            "highway":  "footway",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6423784,
+                                                                  -32.948871
+                                                              ],
+                                                              [
+                                                                  -60.6423228,
+                                                                  -32.9486508
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  "Entre Ríos",
+                                            "footway":  null,
+                                            "osmId":  "501756552",
+                                            "highway":  "secondary",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6409451,
+                                                                  -32.9459267
+                                                              ],
+                                                              [
+                                                                  -60.6412382,
+                                                                  -32.9471317
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  "Corrientes",
+                                            "footway":  null,
+                                            "osmId":  "501756555",
+                                            "highway":  "secondary",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6429694,
+                                                                  -32.9482931
+                                                              ],
+                                                              [
+                                                                  -60.6427503,
+                                                                  -32.9474531
+                                                              ],
+                                                              [
+                                                                  -60.6427084,
+                                                                  -32.9472786
+                                                              ],
+                                                              [
+                                                                  -60.6426087,
+                                                                  -32.946863
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  "Rioja",
+                                            "footway":  null,
+                                            "osmId":  "524489505",
+                                            "highway":  "residential",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6355516,
+                                                                  -32.9482775
+                                                              ],
+                                                              [
+                                                                  -60.6367652,
+                                                                  -32.9480309
+                                                              ],
+                                                              [
+                                                                  -60.6370022,
+                                                                  -32.9479828
+                                                              ],
+                                                              [
+                                                                  -60.6384945,
+                                                                  -32.9476796
+                                                              ],
+                                                              [
+                                                                  -60.6396929,
+                                                                  -32.9474361
+                                                              ],
+                                                              [
+                                                                  -60.6398905,
+                                                                  -32.947396
+                                                              ],
+                                                              [
+                                                                  -60.6412382,
+                                                                  -32.9471317
+                                                              ],
+                                                              [
+                                                                  -60.6426087,
+                                                                  -32.946863
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  "Corrientes",
+                                            "footway":  null,
+                                            "osmId":  "589319992",
+                                            "highway":  "secondary",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6426087,
+                                                                  -32.946863
+                                                              ],
+                                                              [
+                                                                  -60.6424733,
+                                                                  -32.9462853
+                                                              ],
+                                                              [
+                                                                  -60.6424526,
+                                                                  -32.9461924
+                                                              ],
+                                                              [
+                                                                  -60.6423823,
+                                                                  -32.9458951
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  "San Luis",
+                                            "footway":  null,
+                                            "osmId":  "683458052",
+                                            "highway":  "residential",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6418924,
+                                                                  -32.94849
+                                                              ],
+                                                              [
+                                                                  -60.6416486,
+                                                                  -32.9485345
+                                                              ],
+                                                              [
+                                                                  -60.6415602,
+                                                                  -32.9485507
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  null,
+                                            "name":  null,
+                                            "footway":  null,
+                                            "osmId":  "901759664",
+                                            "highway":  "service",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6414349,
+                                                                  -32.9480215
+                                                              ],
+                                                              [
+                                                                  -60.6415754,
+                                                                  -32.948002
+                                                              ],
+                                                              [
+                                                                  -60.6416478,
+                                                                  -32.948011
+                                                              ],
+                                                              [
+                                                                  -60.6423586,
+                                                                  -32.9478962
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  null,
+                                            "name":  "Galería Libertad",
+                                            "footway":  null,
+                                            "osmId":  "907880735",
+                                            "highway":  "corridor",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6397225,
+                                                                  -32.946775
+                                                              ],
+                                                              [
+                                                                  -60.6383892,
+                                                                  -32.9470228
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  null,
+                                            "name":  "Paseo Peatonal",
+                                            "footway":  null,
+                                            "osmId":  "907880736",
+                                            "highway":  "corridor",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6403767,
+                                                                  -32.9460289
+                                                              ],
+                                                              [
+                                                                  -60.6404869,
+                                                                  -32.9464708
+                                                              ],
+                                                              [
+                                                                  -60.6396883,
+                                                                  -32.9466133
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  null,
+                                            "name":  "Galería Rosario",
+                                            "footway":  null,
+                                            "osmId":  "907880737",
+                                            "highway":  "corridor",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.638333,
+                                                                  -32.9470226
+                                                              ],
+                                                              [
+                                                                  -60.6368446,
+                                                                  -32.9473182
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  "asphalt",
+                                            "name":  "Entre Ríos",
+                                            "footway":  null,
+                                            "osmId":  "1103963535",
+                                            "highway":  "secondary",
+                                            "sidewalk":  "both"
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6412382,
+                                                                  -32.9471317
+                                                              ],
+                                                              [
+                                                                  -60.6413593,
+                                                                  -32.9477025
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     },
+                     {
+                         "properties":  {
+                                            "surface":  null,
+                                            "name":  null,
+                                            "footway":  null,
+                                            "osmId":  "1273821281",
+                                            "highway":  "service",
+                                            "sidewalk":  null
+                                        },
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "coordinates":  [
+                                                              [
+                                                                  -60.6387271,
+                                                                  -32.9481806
+                                                              ],
+                                                              [
+                                                                  -60.6386226,
+                                                                  -32.9481991
+                                                              ]
+                                                          ],
+                                          "type":  "LineString"
+                                      }
+                     }
+                 ],
+    "type":  "FeatureCollection"
+}

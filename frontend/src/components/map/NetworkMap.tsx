@@ -15,6 +15,7 @@ interface NetworkMapProps {
   network: UrbanNetwork
   selectedSegmentIds?: string[]
   blockedSegmentIds?: string[]
+  criticalSegmentIds?: string[]
   baselineSegmentIds?: string[]
   impactedSegmentIds?: string[]
   onSegmentSelect?: (segmentId: string) => void
@@ -32,8 +33,8 @@ function FitNetwork({ network }: { network: UrbanNetwork }) {
     ])
 
     map.fitBounds(points, {
-      padding: [60, 60],
-      maxZoom: 17
+      padding: [25, 25],
+      maxZoom: 18
     })
   }, [network, map])
 
@@ -44,6 +45,7 @@ export default function NetworkMap({
   network,
   selectedSegmentIds = [],
   blockedSegmentIds = [],
+  criticalSegmentIds = [],
   baselineSegmentIds = [],
   impactedSegmentIds = [],
   onSegmentSelect
@@ -82,7 +84,11 @@ export default function NetworkMap({
         const baseline = baselineSegmentIds.includes(segment.id)
         const impacted = impactedSegmentIds.includes(segment.id)
 
-        const color = blocked
+        const critical = criticalSegmentIds.includes(segment.id)
+
+        const color = critical && !blocked
+          ? '#ef4444'
+          : blocked
           ? '#f97316'
           : impacted
             ? '#10b981'
@@ -103,9 +109,9 @@ export default function NetworkMap({
             ]}
             pathOptions={{
               color,
-              weight: selected || blocked || baseline || impacted ? 9 : 6,
+              weight: critical || selected || blocked || baseline || impacted ? 7 : 4,
               opacity: 0.95,
-              dashArray: blocked
+              dashArray: segment.isEstimatedGeometry && !blocked ? '3 7' : blocked
                 ? '5 5'
                 : unknown
                   ? '10 8'
@@ -117,12 +123,17 @@ export default function NetworkMap({
           >
             <Popup>
               <div className="space-y-1">
-                <strong>{segment.type}</strong>
+                <strong>{segment.streetName ?? segment.type}</strong>
+                <p>{segment.type}</p>
+                {segment.isEstimatedGeometry && (
+                  <p>Geometría peatonal aproximada sobre eje vial</p>
+                )}
                 <p>Longitud: {segment.distanceMeters} m</p>
                 <p>Ancho: {segment.widthMeters ?? 'Sin datos'}</p>
                 <p>Pendiente: {segment.slopePercentage ?? 'Sin datos'}</p>
                 <p>Verificacion: {segment.verificationStatus}</p>
                 {blocked && <strong>Tramo cerrado</strong>}
+                {critical && <p><strong>Conexion critica</strong></p>}
               </div>
             </Popup>
           </Polyline>
@@ -133,7 +144,7 @@ export default function NetworkMap({
         <CircleMarker
           key={node.id}
           center={[node.latitude, node.longitude]}
-          radius={5}
+          radius={2}
           pathOptions={{
             color: '#0f172a',
             fillColor: '#ffffff',
@@ -151,7 +162,7 @@ export default function NetworkMap({
           <CircleMarker
             key={destination.id}
             center={[node.latitude, node.longitude]}
-            radius={9}
+            radius={7}
             pathOptions={{
               color: '#ffffff',
               weight: 3,
@@ -175,4 +186,6 @@ export default function NetworkMap({
     </MapContainer>
   )
 }
+
+
 

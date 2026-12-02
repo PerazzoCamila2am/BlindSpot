@@ -1,4 +1,5 @@
-﻿using BlindSpot.Infrastructure.Optimization;
+﻿using BlindSpot.Infrastructure.Geospatial;
+using BlindSpot.Infrastructure.Optimization;
 using BlindSpot.Application.Abstractions.Optimization;
 using BlindSpot.Application.Abstractions.Persistence;
 using BlindSpot.Infrastructure.Persistence;
@@ -30,8 +31,11 @@ public static class DependencyInjection
 
         services.AddScoped<IScheduleOptimizer, CpSatScheduleOptimizer>();
 
+        services.AddScoped<OsmNetworkImporter>();
+
         return services;
     }
 }
+
 
 

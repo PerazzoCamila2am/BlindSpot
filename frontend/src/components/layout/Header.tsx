@@ -1,4 +1,5 @@
-﻿import { MapPin, Building2 } from 'lucide-react'
+﻿import { Building2 } from 'lucide-react'
+import ZoneSelector from './ZoneSelector'
 
 interface HeaderProps {
   title: string
@@ -17,10 +18,7 @@ export default function Header({ title }: HeaderProps) {
       </div>
 
       <div className="flex items-center gap-6">
-        <div className="hidden items-center gap-2 text-sm text-slate-400 md:flex">
-          <MapPin size={16} />
-          Rosario, Argentina
-        </div>
+        <ZoneSelector />
 
         <div className="flex items-center gap-3 border-l border-slate-800 pl-6">
           <div className="rounded-lg bg-slate-800 p-2">
@@ -40,3 +38,4 @@ export default function Header({ title }: HeaderProps) {
     </header>
   )
 }
+

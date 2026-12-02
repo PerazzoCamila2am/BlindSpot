@@ -29,7 +29,15 @@ export function useUrbanData() {
           throw new Error('No hay zonas urbanas disponibles.')
         }
 
-        const networkData = await blindspotApi.getNetwork(zones[0].id)
+        const savedId = localStorage.getItem('blindspot-zone')
+
+        const selectedZone =
+          zones.find(zone => zone.id === savedId) ??
+          zones.find(zone => zone.name.includes('OpenStreetMap')) ??
+          zones[0]
+
+        const networkData =
+          await blindspotApi.getNetwork(selectedZone.id)
 
         if (!active) return
 
@@ -58,3 +66,4 @@ export function useUrbanData() {
 
   return { network, profiles, scenarios, loading, error }
 }
+

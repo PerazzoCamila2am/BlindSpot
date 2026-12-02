@@ -75,5 +75,31 @@ public sealed class PedestrianSegment
         Accessibility = accessibility;
         VerificationStatus = verificationStatus;
     }
+
+    public string? StreetName { get; private set; }
+
+    public long? OsmWayId { get; private set; }
+
+    public bool IsEstimatedGeometry { get; private set; }
+
+    public void SetGeographicMetadata(
+        string? streetName,
+        long osmWayId,
+        bool isEstimatedGeometry)
+    {
+        if (osmWayId <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(osmWayId));
+        }
+
+        StreetName = string.IsNullOrWhiteSpace(streetName)
+            ? null
+            : streetName.Trim();
+
+        OsmWayId = osmWayId;
+
+        IsEstimatedGeometry = isEstimatedGeometry;
+    }
 }
+
 

@@ -112,6 +112,16 @@ namespace BlindSpot.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("FromNodeId")
                         .HasColumnType("uuid");
 
+                    b.Property<bool>("IsEstimatedGeometry")
+                        .HasColumnType("boolean");
+
+                    b.Property<long?>("OsmWayId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("StreetName")
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)");
+
                     b.Property<Guid>("ToNodeId")
                         .HasColumnType("uuid");
 

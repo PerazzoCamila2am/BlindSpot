@@ -18,6 +18,9 @@ export interface PedestrianSegment {
   distanceMeters: number;
   type: string;
   verificationStatus: string;
+  streetName: string | null;
+  osmWayId: number | null;
+  isEstimatedGeometry: boolean;
   widthMeters: number | null;
   slopePercentage: number | null;
   stepCount: number | null;
@@ -124,6 +127,7 @@ export interface SimulationResult {
   startDate: string;
   endDate: string;
   days: DailySimulationResult[];
+  analysisMode: 'Verified' | 'Exploratory';
 }
 
 export interface OptimizationMetrics {
@@ -154,3 +158,18 @@ export interface OptimizationResponse {
   originalSimulation: SimulationResult;
   optimizedSimulation: SimulationResult | null;
 }
+
+export interface CriticalSegment {
+  segmentId: string;
+  segmentType: string;
+  profileId: string;
+  profileName: string;
+  baselineReachablePairs: number;
+  lostPairs: number;
+  essentialLostPairs: number;
+  ari: number | null;
+  additionalDistanceMeters: number;
+  weightedCost: number;
+}
+
+
