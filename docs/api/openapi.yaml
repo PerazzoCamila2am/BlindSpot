@@ -1,0 +1,170 @@
+openapi: 3.1.0
+
+info:
+  title: BlindSpot API
+  version: 1.0.0
+  description: Urban Impact and Accessibility Management API
+
+paths:
+  /api/zones:
+    get:
+      operationId: getZones
+      summary: Get available urban zones
+      responses:
+        '200':
+          description: Available urban zones
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Zone'
+
+  /api/zones/{zoneId}/network:
+    get:
+      operationId: getUrbanNetwork
+      summary: Get the pedestrian network
+      parameters:
+        - name: zoneId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Pedestrian network
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Network'
+        '400':
+          description: Invalid zone identifier
+        '404':
+          description: Zone not found
+
+  /api/profiles:
+    get:
+      operationId: getProfiles
+      summary: Get mobility profiles
+      responses:
+        '200':
+          description: Available mobility profiles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Profile'
+
+components:
+  schemas:
+    Zone:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        city:
+          type: string
+        country:
+          type: string
+
+    Network:
+      type: object
+      properties:
+        zone:
+          $ref: '#/components/schemas/Zone'
+        nodes:
+          type: array
+          items:
+            $ref: '#/components/schemas/Node'
+        segments:
+          type: array
+          items:
+            $ref: '#/components/schemas/Segment'
+        destinations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Destination'
+
+    Node:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        latitude:
+          type: number
+        longitude:
+          type: number
+
+    Segment:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        fromNodeId:
+          type: string
+          format: uuid
+        toNodeId:
+          type: string
+          format: uuid
+        distanceMeters:
+          type: number
+        type:
+          type: string
+        verificationStatus:
+          type: string
+        widthMeters:
+          type: [number, 'null']
+        slopePercentage:
+          type: [number, 'null']
+        stepCount:
+          type: [integer, 'null']
+        hasObstacle:
+          type: [boolean, 'null']
+        hasCurbRamp:
+          type: [boolean, 'null']
+        isSurfaceStable:
+          type: [boolean, 'null']
+
+    Destination:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        nodeId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        type:
+          type: string
+        isEssential:
+          type: boolean
+
+    Profile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        type:
+          type: string
+        minimumWidthMeters:
+          type: [number, 'null']
+        maximumSlopePercentage:
+          type: [number, 'null']
+        maximumSteps:
+          type: [integer, 'null']
+        requiresCurbRamp:
+          type: boolean
+        requiresStableSurface:
+          type: boolean

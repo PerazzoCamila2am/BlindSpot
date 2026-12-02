@@ -1,0 +1,22 @@
+﻿services:
+  postgres:
+    image: postgres:17
+    container_name: blindspot-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: blindspot_db
+      POSTGRES_USER: blindspot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - blindspot_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U blindspot -d blindspot_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  blindspot_postgres_data:
+

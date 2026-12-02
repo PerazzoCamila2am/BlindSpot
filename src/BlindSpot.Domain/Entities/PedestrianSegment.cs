@@ -1,10 +1,12 @@
-using BlindSpot.Domain.Enums;
+﻿using BlindSpot.Domain.Enums;
 using BlindSpot.Domain.ValueObjects;
 
 namespace BlindSpot.Domain.Entities;
 
 public sealed class PedestrianSegment
 {
+    private PedestrianSegment() { Accessibility = null!; }
+
     public Guid Id { get; private set; }
 
     public Guid ZoneId { get; private set; }
@@ -74,3 +76,4 @@ public sealed class PedestrianSegment
         VerificationStatus = verificationStatus;
     }
 }
+

@@ -5,34 +5,44 @@ on:
   pull_request:
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
   build-and-test:
-    name: Build and Test
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: blindspot
+          POSTGRES_PASSWORD: ci_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U blindspot -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      BLINDSPOT_TEST_CONNECTION: Host=localhost;Port=5432;Database=postgres;Username=blindspot;Password=ci_test_password
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup .NET SDK
+      - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
 
-      - name: Display SDK information
-        run: dotnet --info
-
-      - name: Restore dependencies
+      - name: Restore
         run: dotnet restore BlindSpot.slnx
 
-      - name: Build solution
+      - name: Build
         run: dotnet build BlindSpot.slnx --configuration Release --no-restore
 
-      - name: Run automated tests
+      - name: Test
         run: >
           dotnet test BlindSpot.slnx
           --configuration Release
@@ -45,5 +55,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: test-results
-          path: "**/TestResults/*.trx"
-          if-no-files-found: ignore
+          path: TestResults
