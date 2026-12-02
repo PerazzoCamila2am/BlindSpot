@@ -14,7 +14,8 @@ public sealed class CriticalSegmentAnalyzer
         PedestrianNetwork network,
         IReadOnlyCollection<AccessibilityProfile> profiles,
         IReadOnlyCollection<Guid> origins,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        AnalysisMode analysisMode = AnalysisMode.Verified)
     {
         ArgumentNullException.ThrowIfNull(network);
         ArgumentNullException.ThrowIfNull(profiles);
@@ -61,7 +62,7 @@ public sealed class CriticalSegmentAnalyzer
                         network,
                         origin,
                         destination.NodeId,
-                        profile);
+                        profile, analysisMode: analysisMode);
 
                     if (route.IsReachable)
                     {
@@ -77,11 +78,9 @@ public sealed class CriticalSegmentAnalyzer
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
-                var evaluation = _evaluator.Evaluate(
-                    segment, profile);
+                var evaluation = _evaluator.Evaluate(segment, profile);
 
-                if (evaluation.Status !=
-                    AccessibilityStatus.Accessible)
+                if (evaluation.Status != AccessibilityStatus.Accessible && !(analysisMode == AnalysisMode.Exploratory && evaluation.Status == AccessibilityStatus.Unknown))
                 {
                     continue;
                 }
@@ -111,7 +110,7 @@ public sealed class CriticalSegmentAnalyzer
                         pair.OriginId,
                         pair.Destination.NodeId,
                         profile,
-                        blocked);
+                        blocked, analysisMode);
 
                     if (!alternative.IsReachable)
                     {
@@ -162,3 +161,4 @@ public sealed class CriticalSegmentAnalyzer
         Destination Destination,
         RouteResult Route);
 }
+

@@ -127,6 +127,7 @@ export interface SimulationResult {
   startDate: string;
   endDate: string;
   days: DailySimulationResult[];
+  analysisMode: 'Verified' | 'Exploratory';
 }
 
 export interface OptimizationMetrics {
@@ -170,4 +171,5 @@ export interface CriticalSegment {
   additionalDistanceMeters: number;
   weightedCost: number;
 }
+
 

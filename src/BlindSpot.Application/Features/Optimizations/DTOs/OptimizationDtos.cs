@@ -5,7 +5,7 @@ namespace BlindSpot.Application.Features.Optimizations.DTOs;
 public sealed record OptimizationRequest(
     Guid[] ProfileIds,
     Guid[] OriginNodeIds,
-    int TimeLimitSeconds = 15);
+    int TimeLimitSeconds = 15, string AnalysisMode = "Verified");
 
 public sealed record OptimizedInterventionDto(
     Guid InterventionId,
@@ -32,3 +32,4 @@ public sealed record OptimizationResponse(
     IReadOnlyList<OptimizedInterventionDto> Interventions,
     ScenarioSimulationResult OriginalSimulation,
     ScenarioSimulationResult? OptimizedSimulation);
+

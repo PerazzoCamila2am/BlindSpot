@@ -1,3 +1,4 @@
+﻿using BlindSpot.Domain.Enums;
 using BlindSpot.Domain.Entities;
 using BlindSpot.Domain.ValueObjects;
 
@@ -13,7 +14,8 @@ public sealed class DijkstraPathfinder
         Guid originNodeId,
         Guid destinationNodeId,
         AccessibilityProfile profile,
-        IReadOnlySet<Guid>? blockedSegmentIds = null)
+        IReadOnlySet<Guid>? blockedSegmentIds = null,
+        AnalysisMode analysisMode = AnalysisMode.Verified)
     {
         ArgumentNullException.ThrowIfNull(network);
         ArgumentNullException.ThrowIfNull(profile);
@@ -59,7 +61,9 @@ public sealed class DijkstraPathfinder
             var evaluation =
                 _evaluator.Evaluate(segment, profile);
 
-            if (!evaluation.IsAccessible)
+            if (!evaluation.IsAccessible &&
+                !(analysisMode == AnalysisMode.Exploratory &&
+                  evaluation.Status == AccessibilityStatus.Unknown))
             {
                 continue;
             }
@@ -166,3 +170,4 @@ public sealed class DijkstraPathfinder
         Guid SegmentId,
         double Distance);
 }
+

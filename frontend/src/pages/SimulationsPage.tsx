@@ -1,4 +1,8 @@
-﻿import { useState } from 'react'
+﻿import OriginSelector from '../features/simulation/OriginSelector'
+import AnalysisModeSelector from '../features/simulation/AnalysisModeSelector'
+import type { AnalysisMode } from '../features/simulation/AnalysisModeSelector'
+
+import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Play, LoaderCircle } from 'lucide-react'
 
@@ -21,6 +25,9 @@ export default function SimulationsPage() {
   )
 
   const [profileIds, setProfileIds] = useState<string[] | null>(null)
+
+  const [originIds, setOriginIds] = useState<string[]>([])
+  const [analysisMode, setAnalysisMode] = useState<AnalysisMode>('Verified')
 
   const [running, setRunning] = useState(false)
   const [message, setMessage] = useState('')
@@ -52,8 +59,8 @@ export default function SimulationsPage() {
       return
     }
 
-    if (network.nodes.length > 50) {
-      setMessage('Esta versión admite hasta 50 nodos de origen por simulación.')
+    if (originIds.length === 0 || originIds.length > 50) {
+      setMessage('Seleccioná entre 1 y 50 nodos de origen.')
       return
     }
 
@@ -65,7 +72,8 @@ export default function SimulationsPage() {
       const data = await blindspotApi.simulateScenario(
         scenarioId,
         selectedProfiles,
-        network.nodes.map(node => node.id)
+        originIds,
+        analysisMode
       )
 
       setResult(data)
@@ -118,6 +126,19 @@ export default function SimulationsPage() {
           </select>
         </label>
 
+        <OriginSelector
+          network={network}
+          selected={originIds}
+          onChange={setOriginIds}
+          disabled={running}
+        />
+
+        <AnalysisModeSelector
+          mode={analysisMode}
+          onChange={setAnalysisMode}
+          disabled={running}
+        />
+
         <fieldset>
           <legend className="mb-3 text-sm">
             Perfiles de movilidad
@@ -144,7 +165,7 @@ export default function SimulationsPage() {
         </fieldset>
 
         <p className="text-sm text-slate-400">
-          Se analizarán {network.nodes.length} nodos de origen
+          Se analizarán {originIds.length} nodos de origen
           y {network.destinations.length} destinos.
         </p>
 
@@ -175,3 +196,4 @@ export default function SimulationsPage() {
     </div>
   )
 }
+

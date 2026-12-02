@@ -1,4 +1,5 @@
-﻿using BlindSpot.Domain.Entities;
+﻿using BlindSpot.Domain.Enums;
+using BlindSpot.Domain.Entities;
 using BlindSpot.Domain.ValueObjects;
 
 namespace BlindSpot.Domain.Services;
@@ -12,7 +13,8 @@ public sealed class AccessibilitySimulationEngine
         Scenario scenario,
         IReadOnlyCollection<AccessibilityProfile> profiles,
         IReadOnlyCollection<Guid> originNodeIds,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        AnalysisMode analysisMode = AnalysisMode.Verified)
     {
         ArgumentNullException.ThrowIfNull(network);
         ArgumentNullException.ThrowIfNull(scenario);
@@ -91,7 +93,7 @@ public sealed class AccessibilitySimulationEngine
                             network,
                             originId,
                             destination.NodeId,
-                            profile);
+                            profile, analysisMode: analysisMode);
                 }
             }
 
@@ -126,7 +128,7 @@ public sealed class AccessibilitySimulationEngine
                                 originId,
                                 destination.NodeId,
                                 profile,
-                                blocked);
+                                blocked, analysisMode);
 
                         impacts.Add(new RouteImpact(
                             originId,
@@ -160,7 +162,7 @@ public sealed class AccessibilitySimulationEngine
             scenario.ZoneId,
             scenario.StartDate,
             scenario.EndDate,
-            results.AsReadOnly());
+            results.AsReadOnly(), analysisMode.ToString());
     }
 
     private static AccessibilityIndicator CalculateIndicator(
@@ -175,3 +177,5 @@ public sealed class AccessibilitySimulationEngine
             reachable.Count(x => x.ImpactedRoute.IsReachable));
     }
 }
+
+

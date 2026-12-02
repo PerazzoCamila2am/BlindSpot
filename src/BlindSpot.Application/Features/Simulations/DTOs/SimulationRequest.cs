@@ -2,4 +2,5 @@
 
 public sealed record SimulationRequest(
     Guid[] ProfileIds,
-    Guid[] OriginNodeIds);
+    Guid[] OriginNodeIds,
+    string AnalysisMode = "Verified");

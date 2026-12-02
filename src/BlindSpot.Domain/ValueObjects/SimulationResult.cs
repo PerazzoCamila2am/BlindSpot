@@ -35,4 +35,5 @@ public sealed record ScenarioSimulationResult(
     Guid ZoneId,
     DateOnly StartDate,
     DateOnly EndDate,
-    IReadOnlyList<DailySimulationResult> Days);
+    IReadOnlyList<DailySimulationResult> Days, string AnalysisMode = "Verified");
+

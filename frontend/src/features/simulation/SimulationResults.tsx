@@ -60,6 +60,12 @@ export default function SimulationResults({
 
   return (
     <div className="space-y-6">
+      {result.analysisMode === 'Exploratory' && (
+        <p role="status" className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-300">
+          Resultados de conectividad exploratoria. La accesibilidad física no está garantizada.
+        </p>
+      )}
+
       <section className="rounded-xl border border-slate-800 bg-panel p-5">
         <div className="grid gap-5 md:grid-cols-2">
           <label className="space-y-2">
@@ -286,3 +292,4 @@ export default function SimulationResults({
     </div>
   )
 }
+

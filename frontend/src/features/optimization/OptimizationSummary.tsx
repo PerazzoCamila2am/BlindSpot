@@ -29,6 +29,11 @@ export default function OptimizationSummary({
 
   return (
     <section className="space-y-5">
+      {result.originalSimulation.analysisMode === 'Exploratory' && (
+        <p role="status" className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-300">
+          Optimización exploratoria: la propuesta requiere verificación de la infraestructura física.
+        </p>
+      )}
       <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-6">
         <div className="flex flex-wrap items-center justify-between gap-5">
           <div>
@@ -113,3 +118,4 @@ export default function OptimizationSummary({
     </section>
   )
 }
+

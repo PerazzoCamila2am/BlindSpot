@@ -1,4 +1,5 @@
-﻿using BlindSpot.Application.Features.Optimizations.DTOs;
+﻿using BlindSpot.Domain.Enums;
+using BlindSpot.Application.Features.Optimizations.DTOs;
 using BlindSpot.Domain.Entities;
 using BlindSpot.Domain.Services;
 using BlindSpot.Domain.ValueObjects;
@@ -28,7 +29,8 @@ public static class OptimizationCostCalculator
         IReadOnlyList<UrbanIntervention> works,
         IReadOnlyCollection<AccessibilityProfile> profiles,
         IReadOnlyCollection<Guid> origins,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        AnalysisMode analysisMode = AnalysisMode.Verified)
     {
         if (works.Count is < 1 or > 8)
         {
@@ -74,7 +76,8 @@ public static class OptimizationCostCalculator
                 temporary,
                 profiles,
                 origins,
-                cancellationToken);
+                cancellationToken,
+                analysisMode);
 
             costs[mask] = checked(
                 (int)CalculateMetrics(simulation).WeightedCost);
@@ -83,3 +86,4 @@ public static class OptimizationCostCalculator
         return costs;
     }
 }
+
