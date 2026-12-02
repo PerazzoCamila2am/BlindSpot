@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BlindSpot.Application/BlindSpot.Application.csproj" />
+    <Project Path="src/BlindSpot.Domain/BlindSpot.Domain.csproj" />
+    <Project Path="src/BlindSpot.Infrastructure/BlindSpot.Infrastructure.csproj" />
+    <Project Path="src/BlindSpot.Presentation/BlindSpot.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BlindSpot.Application.Tests/BlindSpot.Application.Tests.csproj" />
+    <Project Path="tests/BlindSpot.Architecture.Tests/BlindSpot.Architecture.Tests.csproj" />
+    <Project Path="tests/BlindSpot.Domain.Tests/BlindSpot.Domain.Tests.csproj" />
+    <Project Path="tests/BlindSpot.Integration.Tests/BlindSpot.Integration.Tests.csproj" />
+  </Folder>
+</Solution>
