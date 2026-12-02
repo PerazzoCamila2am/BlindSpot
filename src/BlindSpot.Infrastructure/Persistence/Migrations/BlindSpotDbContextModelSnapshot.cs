@@ -144,6 +144,73 @@ namespace BlindSpot.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("BlindSpot.Domain.Entities.Scenario", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateOnly>("EndDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
+
+                    b.Property<Guid>("ZoneId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ZoneId");
+
+                    b.ToTable("scenarios", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_scenario_date_range", "\"EndDate\" > \"StartDate\"");
+                        });
+                });
+
+            modelBuilder.Entity("BlindSpot.Domain.Entities.UrbanIntervention", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.PrimitiveCollection<Guid[]>("BlockedSegmentIds")
+                        .IsRequired()
+                        .HasColumnType("uuid[]");
+
+                    b.Property<int>("DurationDays")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<Guid>("ScenarioId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ScenarioId");
+
+                    b.ToTable("urban_interventions", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_intervention_duration", "\"DurationDays\" > 0");
+                        });
+                });
+
             modelBuilder.Entity("BlindSpot.Domain.Entities.UrbanZone", b =>
                 {
                     b.Property<Guid>("Id")
@@ -279,6 +346,29 @@ namespace BlindSpot.Infrastructure.Persistence.Migrations
 
                     b.Navigation("Accessibility")
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("BlindSpot.Domain.Entities.Scenario", b =>
+                {
+                    b.HasOne("BlindSpot.Domain.Entities.UrbanZone", null)
+                        .WithMany()
+                        .HasForeignKey("ZoneId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("BlindSpot.Domain.Entities.UrbanIntervention", b =>
+                {
+                    b.HasOne("BlindSpot.Domain.Entities.Scenario", null)
+                        .WithMany("Interventions")
+                        .HasForeignKey("ScenarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("BlindSpot.Domain.Entities.Scenario", b =>
+                {
+                    b.Navigation("Interventions");
                 });
 #pragma warning restore 612, 618
         }
