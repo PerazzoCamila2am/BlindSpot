@@ -87,3 +87,40 @@ Registro cronológico del proceso de desarrollo.
 - Creación del Product Backlog.
 - Configuración de Clean Architecture.
 - Configuración de integración continua.
+
+## Hito M1 — Configuración de la arquitectura
+
+### Actividades completadas
+
+- Definición de requerimientos funcionales y no funcionales.
+- Documentación de reglas de negocio.
+- Identificación de casos de uso.
+- Configuración de GitHub Projects.
+- Creación de 30 Issues.
+- Organización de dos sprints y cuatro milestones.
+- Creación de la solución .NET 10.
+- Configuración de Clean Architecture.
+- Creación de cuatro proyectos de pruebas xUnit.
+- Implementación de ocho pruebas arquitectónicas.
+- Configuración de estándares de código.
+- Documentación del ADR-001.
+- Creación del diagrama Mermaid.
+- Configuración de GitHub Actions.
+- Verificación de compilación y pruebas automatizadas.
+- Integración del primer Pull Request.
+
+### Decisiones arquitectónicas
+
+- Monolito organizado mediante Clean Architecture.
+- Controllers delgados para la exposición HTTP.
+- Organización de Application por funcionalidades.
+- Dependencias orientadas hacia las capas internas.
+- Validación automatizada de referencias entre proyectos.
+- Desarrollo mediante ramas y Pull Requests.
+
+### Próximas actividades
+
+- Validación técnica de OR-Tools.
+- Modelado de infraestructura peatonal.
+- Implementación de reglas de negocio mediante TDD.
+- Configuración de PostgreSQL y Entity Framework Core.
