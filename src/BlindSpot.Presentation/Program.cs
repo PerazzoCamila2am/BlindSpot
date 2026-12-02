@@ -1,3 +1,4 @@
+﻿using BlindSpot.Infrastructure.Geospatial;
 using BlindSpot.Application;
 using BlindSpot.Infrastructure;
 using BlindSpot.Infrastructure.Persistence;
@@ -49,8 +50,24 @@ app.MapHealthChecks("/health");
 
 app.MapControllers();
 
+if (app.Environment.IsDevelopment())
+{
+    var osmPath = app.Configuration["ImportOsmPath"];
+
+    if (!string.IsNullOrWhiteSpace(osmPath))
+    {
+        using var scope = app.Services.CreateScope();
+
+        var importer = scope.ServiceProvider
+            .GetRequiredService<OsmNetworkImporter>();
+
+        await importer.ImportAsync(osmPath);
+    }
+}
+
 app.Run();
 
 public partial class Program
 {
 }
+

@@ -51,7 +51,7 @@ export default function DashboardPage() {
       </section>
 
       <div className="rounded-lg border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-sm text-amber-300">
-        Entorno de demostracion: la red contiene datos sinteticos.
+        {network.zone.name.includes('OpenStreetMap') ? 'Geometría real de OpenStreetMap. Accesibilidad física pendiente de verificación.' : 'Entorno de demostración: la red contiene datos sintéticos.'}
       </div>
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -154,3 +154,4 @@ export default function DashboardPage() {
     </div>
   )
 }
+
