@@ -1,0 +1,6 @@
+@BlindSpot.Presentation_HostAddress = http://localhost:5089
+
+GET {{BlindSpot.Presentation_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
