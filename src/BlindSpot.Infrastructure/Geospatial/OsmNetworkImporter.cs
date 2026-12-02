@@ -23,7 +23,7 @@ public sealed class OsmNetworkImporter
         CancellationToken cancellationToken = default)
     {
         const string zoneName =
-            "Rosario Centro - OpenStreetMap";
+            "Rosario Centro - OpenStreetMap V2";
 
         if (await _context.UrbanZones.AnyAsync(
             zone => zone.Name == zoneName,
@@ -69,3 +69,4 @@ public sealed class OsmNetworkImporter
             network.Destinations.Count);
     }
 }
+

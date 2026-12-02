@@ -1,4 +1,4 @@
-using BlindSpot.Application.Abstractions.Persistence;
+﻿using BlindSpot.Application.Abstractions.Persistence;
 using BlindSpot.Application.Common;
 using BlindSpot.Application.Features.Zones.DTOs;
 using FluentValidation;
@@ -73,7 +73,7 @@ public sealed class GetNetworkQueryHandler
                 segment.Accessibility.StepCount,
                 segment.Accessibility.HasObstacle,
                 segment.Accessibility.HasCurbRamp,
-                segment.Accessibility.IsSurfaceStable))
+                segment.Accessibility.IsSurfaceStable, segment.StreetName, segment.OsmWayId, segment.IsEstimatedGeometry))
             .ToArray();
 
         var destinations = network.Destinations.Select(destination =>
@@ -93,3 +93,4 @@ public sealed class GetNetworkQueryHandler
                 destinations));
     }
 }
+

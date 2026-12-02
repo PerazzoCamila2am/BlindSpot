@@ -142,7 +142,7 @@ export default function DashboardPage() {
             <Construction className="mb-2 text-emerald-400" />
 
             <p className="text-2xl font-bold text-white">
-              {scenarios.length}
+              {scenarios.filter(scenario => scenario.zoneId === network.zone.id).length}
             </p>
 
             <p className="text-sm text-slate-400">
@@ -154,4 +154,5 @@ export default function DashboardPage() {
     </div>
   )
 }
+
 

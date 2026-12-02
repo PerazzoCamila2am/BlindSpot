@@ -9,7 +9,7 @@ public sealed class OsmNetworkBuilder
     public PedestrianNetwork Build(OsmDataset dataset)
     {
         var zone = new UrbanZone(
-            "Rosario Centro - OpenStreetMap",
+            "Rosario Centro - OpenStreetMap V2",
             "Rosario",
             "Argentina");
 
@@ -23,8 +23,7 @@ public sealed class OsmNetworkBuilder
         {
             var kind = OsmWayClassifier.Classify(way);
 
-            if (kind is OsmConnectionKind.Excluded
-                or OsmConnectionKind.EstimatedSidewalk)
+            if (kind == OsmConnectionKind.Excluded)
             {
                 continue;
             }
@@ -34,7 +33,7 @@ public sealed class OsmNetworkBuilder
                 OsmConnectionKind.Crossing =>
                     SegmentType.PedestrianCrossing,
 
-                OsmConnectionKind.Sidewalk =>
+                OsmConnectionKind.Sidewalk or OsmConnectionKind.EstimatedSidewalk =>
                     SegmentType.Sidewalk,
 
                 OsmConnectionKind.Stairs =>
@@ -85,22 +84,44 @@ public sealed class OsmNetworkBuilder
                 var fromNode = GetNode(from);
                 var toNode = GetNode(to);
 
-                network.AddSegment(new PedestrianSegment(
+                var segment = new PedestrianSegment(
                     fromNode,
                     toNode,
                     distance,
                     type,
                     new AccessibilityAttributes(),
-                    VerificationStatus.Unverified));
+                    VerificationStatus.Unverified);
+
+                segment.SetGeographicMetadata(
+                    way.Tags.GetValueOrDefault("name"),
+                    way.Id,
+                    kind == OsmConnectionKind.EstimatedSidewalk);
+
+                network.AddSegment(segment);
             }
         }
 
         foreach (var osmNode in dataset.Nodes.Values)
         {
-            if (!nodes.TryGetValue(osmNode.Id, out var node))
+            var nearest = nodes.Values
+                .Select(candidate => new
+                {
+                    Node = candidate,
+                    Distance = GeographicDistance.Calculate(
+                        candidate.Coordinate.Latitude,
+                        candidate.Coordinate.Longitude,
+                        osmNode.Latitude,
+                        osmNode.Longitude)
+                })
+                .OrderBy(candidate => candidate.Distance)
+                .FirstOrDefault();
+
+            if (nearest is null || nearest.Distance > 40)
             {
                 continue;
             }
+
+            var node = nearest.Node;
 
             var name = osmNode.Tags.GetValueOrDefault("name", "");
             var amenity = osmNode.Tags.GetValueOrDefault("amenity", "");
@@ -156,3 +177,6 @@ public sealed class OsmNetworkBuilder
         }
     }
 }
+
+
+

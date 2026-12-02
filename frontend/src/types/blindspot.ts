@@ -18,6 +18,9 @@ export interface PedestrianSegment {
   distanceMeters: number;
   type: string;
   verificationStatus: string;
+  streetName: string | null;
+  osmWayId: number | null;
+  isEstimatedGeometry: boolean;
   widthMeters: number | null;
   slopePercentage: number | null;
   stepCount: number | null;
@@ -167,3 +170,4 @@ export interface CriticalSegment {
   additionalDistanceMeters: number;
   weightedCost: number;
 }
+

@@ -1,4 +1,4 @@
-namespace BlindSpot.Application.Features.Zones.DTOs;
+﻿namespace BlindSpot.Application.Features.Zones.DTOs;
 
 public sealed record NodeDto(
     Guid Id,
@@ -17,7 +17,10 @@ public sealed record SegmentDto(
     int? StepCount,
     bool? HasObstacle,
     bool? HasCurbRamp,
-    bool? IsSurfaceStable);
+    bool? IsSurfaceStable,
+    string? StreetName = null,
+    long? OsmWayId = null,
+    bool IsEstimatedGeometry = false);
 
 public sealed record DestinationDto(
     Guid Id,
@@ -41,3 +44,4 @@ public sealed record ProfileDto(
     int? MaximumSteps,
     bool RequiresCurbRamp,
     bool RequiresStableSurface);
+
