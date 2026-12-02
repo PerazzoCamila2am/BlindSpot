@@ -1,4 +1,5 @@
-﻿import {
+﻿import { Radar } from 'lucide-react'
+import {
   LayoutDashboard,
   Map,
   Construction,
@@ -13,6 +14,7 @@
 import { NavLink } from 'react-router-dom'
 
 const navigation = [
+  { name: 'Puntos críticos', icon: Radar, path: '/critical' },
   { name: 'Dashboard', icon: LayoutDashboard, path: '/' },
   { name: 'Red urbana', icon: Map, path: '/network' },
   { name: 'Escenarios', icon: Construction, path: '/scenarios' },
@@ -100,3 +102,4 @@ export default function Sidebar({
     </aside>
   )
 }
+

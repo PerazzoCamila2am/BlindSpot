@@ -189,6 +189,37 @@ paths:
         '404':
           description: Scenario or zone not found
 
+  /api/zones/{zoneId}/critical-segments:
+    post:
+      operationId: getCriticalSegments
+      summary: Analyze critical pedestrian connections
+      parameters:
+        - name: zoneId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulationRequest'
+      responses:
+        '200':
+          description: Critical segment analysis
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CriticalSegment'
+        '400':
+          description: Invalid analysis request
+        '404':
+          description: Zone not found
+
 components:
   schemas:
     Zone:
@@ -515,3 +546,30 @@ components:
           anyOf:
             - $ref: '#/components/schemas/SimulationResult'
             - type: 'null'
+
+    CriticalSegment:
+      type: object
+      properties:
+        segmentId:
+          type: string
+          format: uuid
+        segmentType:
+          type: string
+        profileId:
+          type: string
+          format: uuid
+        profileName:
+          type: string
+        baselineReachablePairs:
+          type: integer
+        lostPairs:
+          type: integer
+        essentialLostPairs:
+          type: integer
+        ari:
+          type: [number, 'null']
+        additionalDistanceMeters:
+          type: number
+        weightedCost:
+          type: integer
+          format: int64

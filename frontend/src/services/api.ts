@@ -1,4 +1,5 @@
-﻿import axios from 'axios'
+﻿import type { CriticalSegment } from '../types/blindspot'
+import axios from 'axios'
 import type {
   Zone,
   UrbanNetwork,
@@ -18,6 +19,20 @@ const api = axios.create({
 })
 
 export const blindspotApi = {
+  async getCriticalSegments(
+    zoneId: string,
+    profileIds: string[],
+    originNodeIds: string[]
+  ): Promise<CriticalSegment[]> {
+    const response = await api.post<CriticalSegment[]>(
+      `/zones/${zoneId}/critical-segments`,
+      { profileIds, originNodeIds },
+      { timeout: 120000 }
+    )
+
+    return response.data
+  },
+
   async optimizeScenario(
     scenarioId: string,
     profileIds: string[],
@@ -76,4 +91,5 @@ export const blindspotApi = {
     return response.data
   }
 }
+
 

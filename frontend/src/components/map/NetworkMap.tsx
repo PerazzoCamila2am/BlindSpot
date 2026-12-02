@@ -15,6 +15,7 @@ interface NetworkMapProps {
   network: UrbanNetwork
   selectedSegmentIds?: string[]
   blockedSegmentIds?: string[]
+  criticalSegmentIds?: string[]
   baselineSegmentIds?: string[]
   impactedSegmentIds?: string[]
   onSegmentSelect?: (segmentId: string) => void
@@ -44,6 +45,7 @@ export default function NetworkMap({
   network,
   selectedSegmentIds = [],
   blockedSegmentIds = [],
+  criticalSegmentIds = [],
   baselineSegmentIds = [],
   impactedSegmentIds = [],
   onSegmentSelect
@@ -82,7 +84,11 @@ export default function NetworkMap({
         const baseline = baselineSegmentIds.includes(segment.id)
         const impacted = impactedSegmentIds.includes(segment.id)
 
-        const color = blocked
+        const critical = criticalSegmentIds.includes(segment.id)
+
+        const color = critical && !blocked
+          ? '#ef4444'
+          : blocked
           ? '#f97316'
           : impacted
             ? '#10b981'
@@ -103,7 +109,7 @@ export default function NetworkMap({
             ]}
             pathOptions={{
               color,
-              weight: selected || blocked || baseline || impacted ? 9 : 6,
+              weight: critical || selected || blocked || baseline || impacted ? 9 : 6,
               opacity: 0.95,
               dashArray: blocked
                 ? '5 5'
@@ -123,6 +129,7 @@ export default function NetworkMap({
                 <p>Pendiente: {segment.slopePercentage ?? 'Sin datos'}</p>
                 <p>Verificacion: {segment.verificationStatus}</p>
                 {blocked && <strong>Tramo cerrado</strong>}
+                {critical && <p><strong>Conexion critica</strong></p>}
               </div>
             </Popup>
           </Polyline>
@@ -175,4 +182,5 @@ export default function NetworkMap({
     </MapContainer>
   )
 }
+
 

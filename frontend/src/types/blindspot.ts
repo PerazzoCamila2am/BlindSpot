@@ -154,3 +154,16 @@ export interface OptimizationResponse {
   originalSimulation: SimulationResult;
   optimizedSimulation: SimulationResult | null;
 }
+
+export interface CriticalSegment {
+  segmentId: string;
+  segmentType: string;
+  profileId: string;
+  profileName: string;
+  baselineReachablePairs: number;
+  lostPairs: number;
+  essentialLostPairs: number;
+  ari: number | null;
+  additionalDistanceMeters: number;
+  weightedCost: number;
+}
