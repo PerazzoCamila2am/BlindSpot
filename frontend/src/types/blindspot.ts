@@ -125,3 +125,32 @@ export interface SimulationResult {
   endDate: string;
   days: DailySimulationResult[];
 }
+
+export interface OptimizationMetrics {
+  lostPairDays: number;
+  essentialLostPairDays: number;
+  weightedCost: number;
+}
+
+export interface OptimizedIntervention {
+  interventionId: string;
+  name: string;
+  originalStartDate: string;
+  optimizedStartDate: string;
+  optimizedEndDate: string;
+  durationDays: number;
+  blockedSegmentIds: string[];
+}
+
+export interface OptimizationResponse {
+  scenarioId: string;
+  status: string;
+  isFeasible: boolean;
+  isOptimal: boolean;
+  improvementPercentage: number | null;
+  originalMetrics: OptimizationMetrics;
+  optimizedMetrics: OptimizationMetrics | null;
+  interventions: OptimizedIntervention[];
+  originalSimulation: SimulationResult;
+  optimizedSimulation: SimulationResult | null;
+}
