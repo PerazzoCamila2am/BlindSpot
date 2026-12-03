@@ -1,0 +1,51 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=blindspot_db;Username=blindspot;Password=${POSTGRES_PASSWORD:?Required}"
+
+      ApplyMigrations: "true"
+      InitializeDemoData: "true"
+      InitializeOsmPath: /app/data/rosario-centro.osm
+
+      Jwt__Issuer: BlindSpot
+      Jwt__Audience: BlindSpot.Client
+      Jwt__SigningKey: ${JWT_SIGNING_KEY:?Required}
+      Jwt__ExpirationMinutes: "60"
+
+      Authentication__Users__0__Username: admin
+      Authentication__Users__0__Role: Administrator
+      Authentication__Users__0__PasswordHash: ${ADMIN_PASSWORD_HASH:?Required}
+
+      Authentication__Users__1__Username: planner
+      Authentication__Users__1__Role: Planner
+      Authentication__Users__1__PasswordHash: ${PLANNER_PASSWORD_HASH:?Required}
+
+      Authentication__Users__2__Username: viewer
+      Authentication__Users__2__Role: Viewer
+      Authentication__Users__2__PasswordHash: ${VIEWER_PASSWORD_HASH:?Required}
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    depends_on:
+      - api
+
+    ports:
+      - "127.0.0.1:8080:80"
+

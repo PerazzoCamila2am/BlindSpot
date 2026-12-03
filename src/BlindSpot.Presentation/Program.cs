@@ -1,4 +1,5 @@
-﻿using BlindSpot.Presentation.Security;
+﻿
+using BlindSpot.Presentation.Security;
 using BlindSpot.Infrastructure.Health;
 using BlindSpot.Infrastructure.Geospatial;
 using BlindSpot.Application;
@@ -40,6 +41,8 @@ var connectionString = builder.Configuration
 builder.Services.AddInfrastructure(connectionString);
 
 var app = builder.Build();
+
+await BlindSpot.Presentation.DatabaseInitialization.InitializeAsync(app);
 
 app.UseExceptionHandler();
 
@@ -114,6 +117,8 @@ app.Run();
 public partial class Program
 {
 }
+
+
 
 
 
