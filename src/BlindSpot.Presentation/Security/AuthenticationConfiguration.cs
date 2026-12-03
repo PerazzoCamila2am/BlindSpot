@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using Microsoft.AspNetCore.Authorization;
+using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 
@@ -46,6 +47,15 @@ public static class AuthenticationConfiguration
 
                         ValidateIssuerSigningKey = true,
 
+                        RequireSignedTokens = true,
+
+                        RequireExpirationTime = true,
+
+                        ValidAlgorithms = new[]
+                        {
+                            SecurityAlgorithms.HmacSha256
+                        },
+
                         IssuerSigningKey =
                             new SymmetricSecurityKey(
                                 Encoding.UTF8.GetBytes(
@@ -57,6 +67,15 @@ public static class AuthenticationConfiguration
 
         services.AddAuthorization(options =>
         {
+            options.DefaultPolicy =
+                new AuthorizationPolicyBuilder()
+                    .RequireAuthenticatedUser()
+                    .RequireRole(
+                        BlindSpotRoles.Administrator,
+                        BlindSpotRoles.Planner,
+                        BlindSpotRoles.Viewer)
+                    .Build();
+
             options.AddPolicy(
                 BlindSpotRoles.PlanningPolicy,
                 policy => policy.RequireRole(
@@ -67,4 +86,6 @@ public static class AuthenticationConfiguration
         return services;
     }
 }
+
+
 

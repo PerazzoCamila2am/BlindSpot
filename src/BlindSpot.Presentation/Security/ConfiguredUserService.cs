@@ -38,10 +38,19 @@ public sealed class ConfiguredUserService(
 
             var hasher = new PasswordHasher<string>();
 
-            var verification = hasher.VerifyHashedPassword(
-                username,
-                hash,
-                password);
+            PasswordVerificationResult verification;
+
+            try
+            {
+                verification = hasher.VerifyHashedPassword(
+                    username,
+                    hash,
+                    password);
+            }
+            catch (FormatException)
+            {
+                return null;
+            }
 
             return verification ==
                 PasswordVerificationResult.Failed
@@ -52,3 +61,4 @@ public sealed class ConfiguredUserService(
         return null;
     }
 }
+
