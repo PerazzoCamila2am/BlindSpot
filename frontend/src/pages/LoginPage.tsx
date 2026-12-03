@@ -156,7 +156,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                   value={password}
                   onChange={event => setPassword(event.target.value)}
                   required
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 p-3 pr-12 focus:outline-emerald-400"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-900 min-h-14 p-3 pr-16 focus:outline-emerald-400"
                 />
 
                 <button
@@ -164,7 +164,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                   aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
                   aria-pressed={visible}
                   onClick={() => setVisible(!visible)}
-                  className="absolute right-3 top-3 text-slate-400"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-lg text-slate-400 hover:text-white focus-visible:outline-2 focus-visible:outline-emerald-400"
                 >
                   {visible ? <EyeOff size={20} /> : <Eye size={20} />}
                 </button>
@@ -180,7 +180,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-3 rounded-lg bg-emerald-500 p-3 font-bold text-slate-950 hover:bg-emerald-400 disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-3 rounded-lg bg-emerald-500 p-3 font-bold text-slate-950 hover:bg-emerald-400 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
             >
               {loading ? 'Verificando...' : 'Acceder a BlindSpot'}
               <ArrowRight size={18} />
@@ -199,3 +199,5 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
     </main>
   )
 }
+
+
