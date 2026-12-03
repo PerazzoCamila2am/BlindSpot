@@ -1,4 +1,5 @@
-﻿import { useState } from 'react'
+﻿import DataQualityPanel from '../features/network/DataQualityPanel'
+import { useState } from 'react'
 import NetworkMap from '../components/map/NetworkMap'
 import { useUrbanData } from '../hooks/useUrbanData'
 
@@ -25,6 +26,7 @@ export default function NetworkPage() {
 
   return (
     <div className="space-y-6">
+      <DataQualityPanel network={network} />
       <div>
         <h1 className="text-3xl font-bold text-white">
           Red peatonal urbana
@@ -126,3 +128,4 @@ export default function NetworkPage() {
     </div>
   )
 }
+

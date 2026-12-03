@@ -32,10 +32,12 @@ public static class DependencyInjection
         services.AddScoped<IScheduleOptimizer, CpSatScheduleOptimizer>();
 
         services.AddScoped<OsmNetworkImporter>();
+        services.AddScoped<OsmAccessibilityUpdater>();
 
         return services;
     }
 }
+
 
 
 

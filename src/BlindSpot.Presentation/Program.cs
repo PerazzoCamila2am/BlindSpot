@@ -66,10 +66,26 @@ if (app.Environment.IsDevelopment())
     }
 }
 
+if (app.Environment.IsDevelopment())
+{
+    var refreshPath = app.Configuration["RefreshOsmPath"];
+
+    if (!string.IsNullOrWhiteSpace(refreshPath))
+    {
+        using var scope = app.Services.CreateScope();
+
+        var updater = scope.ServiceProvider
+            .GetRequiredService<OsmAccessibilityUpdater>();
+
+        await updater.UpdateAsync(refreshPath);
+    }
+}
+
 app.Run();
 
 public partial class Program
 {
 }
+
 
 
