@@ -1,4 +1,5 @@
-﻿import { useState } from 'react'
+﻿import { canPlan } from '../services/session'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Plus,
@@ -27,6 +28,7 @@ export default function ScenariosPage() {
   const { network, scenarios, loading, error } = useUrbanData()
 
   const navigate = useNavigate()
+  const planningAllowed = canPlan()
 
   const [created, setCreated] = useState<Scenario[]>([])
   const [name, setName] = useState('')
@@ -46,7 +48,7 @@ export default function ScenariosPage() {
   async function saveScenario() {
     setMessage('')
 
-    if (!network) return
+    if (!network || !planningAllowed) return
 
     if (!name.trim() || !validDates()) {
       setMessage('Ingresá un nombre y un período válido de hasta 90 días.')
@@ -112,16 +114,16 @@ export default function ScenariosPage() {
           </p>
         </div>
 
-        <button
+        {planningAllowed && (<button
           onClick={() => setShowForm(previous => !previous)}
           className="flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-3 font-semibold text-slate-950"
         >
           <Plus size={20} />
           {showForm ? 'Cerrar formulario' : 'Nuevo escenario'}
-        </button>
+        </button>)}
       </header>
 
-      {showForm && (
+      {planningAllowed && showForm && (
         <section className="space-y-5 rounded-xl border border-slate-800 bg-panel p-6">
           <h2 className="text-xl font-semibold">
             Crear escenario
@@ -261,13 +263,13 @@ export default function ScenariosPage() {
               {scenario.interventions.length} intervenciones
             </p>
 
-            <button
+            {planningAllowed && (<button
               onClick={() => navigate(`/simulations?scenario=${scenario.id}`)}
               className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-500/10 py-3 text-sm font-medium text-emerald-400"
             >
               <Play size={16} />
               Simular escenario
-            </button>
+            </button>)}
           </article>
         ))}
       </section>
@@ -280,3 +282,4 @@ export default function ScenariosPage() {
     </div>
   )
 }
+

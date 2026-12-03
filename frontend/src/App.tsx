@@ -3,7 +3,7 @@ import LoginPage from './pages/LoginPage'
 import { getSession, setSession, clearSession } from './services/session'
 import type { Session } from './services/session'
 const CriticalSegmentsPage = lazy(() => import('./pages/CriticalSegmentsPage'))
-import { useState, lazy, Suspense } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import {
   BrowserRouter,
   Routes,
@@ -51,6 +51,19 @@ const titles: Record<string, string> = {
 function ApplicationLayout() {
   const [collapsed, setCollapsed] = useState(false)
   const location = useLocation()
+  const [zoneRevision, setZoneRevision] = useState(0)
+
+  useEffect(() => {
+    function refreshZone() {
+      setZoneRevision(previous => previous + 1)
+    }
+
+    window.addEventListener('blindspot-zone-changed', refreshZone)
+
+    return () => {
+      window.removeEventListener('blindspot-zone-changed', refreshZone)
+    }
+  }, [])
 
   return (
     <div className="flex min-h-screen">
@@ -62,7 +75,7 @@ function ApplicationLayout() {
       <div className="min-w-0 flex-1">
         <Header title={titles[location.pathname] ?? 'BlindSpot'} />
 
-        <main className="p-6">
+        <main key={zoneRevision} className="p-6">
           <Suspense fallback={<p role="status">Cargando módulo...</p>}><Routes><Route path="/critical" element={<PlanningAccess><CriticalSegmentsPage /></PlanningAccess>} />
             <Route path="/" element={<DashboardPage />} />
             <Route path="/network" element={<NetworkPage />} />
@@ -148,4 +161,5 @@ export default function App() {
     </BrowserRouter>
   )
 }
+
 

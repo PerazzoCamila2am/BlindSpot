@@ -5,7 +5,53 @@ info:
   version: 1.0.0
   description: Urban Impact and Accessibility Management API
 
+security:
+  - bearerAuth: []
+
 paths:
+  /api/auth/login:
+    post:
+      operationId: login
+      summary: Authenticate institutional user
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username:
+                  type: string
+                  maxLength: 100
+                password:
+                  type: string
+                  format: password
+                  maxLength: 256
+      responses:
+        '200':
+          description: Authentication successful
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [accessToken, username, role]
+                properties:
+                  accessToken:
+                    type: string
+                  username:
+                    type: string
+                  role:
+                    type: string
+                    enum: [Administrator, Planner, Viewer]
+        '400':
+          description: Invalid login request
+        '401':
+          description: Invalid credentials
+        '429':
+          description: Too many login attempts
+
   /api/zones:
     get:
       operationId: getZones
@@ -221,6 +267,11 @@ paths:
           description: Zone not found
 
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
   schemas:
     Zone:
       type: object
@@ -295,6 +346,14 @@ components:
         isSurfaceStable:
           type: [boolean, 'null']
 
+        streetName:
+          type: [string, 'null']
+        osmWayId:
+          type: [integer, 'null']
+          format: int64
+        isEstimatedGeometry:
+          type: boolean
+
     Destination:
       type: object
       properties:
@@ -310,6 +369,14 @@ components:
           type: string
         isEssential:
           type: boolean
+
+        sourceLatitude:
+          type: [number, 'null']
+        sourceLongitude:
+          type: [number, 'null']
+        osmNodeId:
+          type: [integer, 'null']
+          format: int64
 
     Profile:
       type: object
@@ -428,9 +495,17 @@ components:
             type: string
             format: uuid
 
+        analysisMode:
+          type: string
+          enum: [Verified, Exploratory]
+          default: Verified
+
     SimulationResult:
       type: object
       properties:
+        analysisMode:
+          type: string
+          enum: [Verified, Exploratory]
         scenarioId:
           type: string
           format: uuid
@@ -573,3 +648,7 @@ components:
         weightedCost:
           type: integer
           format: int64
+
+
+
+

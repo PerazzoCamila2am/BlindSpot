@@ -43,7 +43,7 @@ export function useUrbanData() {
 
         setNetwork(networkData)
         setProfiles(profileData)
-        setScenarios(scenarioData)
+        setScenarios(scenarioData.filter(item => item.zoneId === selectedZone.id))
       } catch (err) {
         if (!active) return
 
@@ -66,5 +66,6 @@ export function useUrbanData() {
 
   return { network, profiles, scenarios, loading, error }
 }
+
 
 
