@@ -89,7 +89,9 @@ public sealed class OsmNetworkBuilder
                     toNode,
                     distance,
                     type,
-                    OsmAccessibilityMapper.Map(way.Tags),
+                    kind == OsmConnectionKind.EstimatedSidewalk
+                        ? new AccessibilityAttributes()
+                        : OsmAccessibilityMapper.Map(way.Tags),
                     VerificationStatus.Unverified);
 
                 segment.SetGeographicMetadata(
@@ -199,6 +201,7 @@ public sealed class OsmNetworkBuilder
         }
     }
 }
+
 
 
 

@@ -5,6 +5,7 @@ import {
   Polyline,
   CircleMarker,
   Popup,
+  Tooltip,
   useMap
 } from 'react-leaflet'
 
@@ -121,6 +122,19 @@ export default function NetworkMap({
               click: () => onSegmentSelect?.(segment.id)
             }}
           >
+            <Tooltip sticky>
+              <strong>
+                {segment.streetName ?? segment.type}
+              </strong>
+              <br />
+              {Math.round(segment.distanceMeters)} m
+              {segment.isEstimatedGeometry && (
+                <>
+                  <br />
+                  Geometría aproximada
+                </>
+              )}
+            </Tooltip>
             <Popup>
               <div className="space-y-1">
                 <strong>{segment.streetName ?? segment.type}</strong>
@@ -161,7 +175,7 @@ export default function NetworkMap({
         return (
           <CircleMarker
             key={destination.id}
-            center={[node.latitude, node.longitude]}
+            center={[destination.sourceLatitude ?? node.latitude, destination.sourceLongitude ?? node.longitude]}
             radius={7}
             pathOptions={{
               color: '#ffffff',
@@ -174,6 +188,15 @@ export default function NetworkMap({
           >
             <Popup>
               <strong>{destination.name}</strong>
+              <p>Categoría: {destination.type}</p>
+
+              {destination.osmNodeId != null && (
+                <div className="mt-2 space-y-1">
+                  <p>Fuente: OpenStreetMap</p>
+                  <p>Acceso asociado de manera aproximada.</p>
+                  <p>Entrada accesible pendiente de verificación.</p>
+                </div>
+              )}
               <p>
                 {destination.isEssential
                   ? 'Destino esencial'
@@ -186,6 +209,9 @@ export default function NetworkMap({
     </MapContainer>
   )
 }
+
+
+
 
 
 

@@ -1,4 +1,5 @@
-﻿using BlindSpot.Infrastructure.Persistence;
+﻿using BlindSpot.Domain.Enums;
+using BlindSpot.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -31,7 +32,7 @@ public sealed class OsmAccessibilityUpdater(
             if (!ways.TryGetValue(osmId, out var way))
                 continue;
 
-            if (segment.IsEstimatedGeometry)
+            if (segment.IsEstimatedGeometry || segment.VerificationStatus == VerificationStatus.Verified)
                 continue;
 
             segment.UpdateAccessibility(
@@ -47,3 +48,4 @@ public sealed class OsmAccessibilityUpdater(
             updated);
     }
 }
+
