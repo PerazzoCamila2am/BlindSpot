@@ -1,4 +1,8 @@
-﻿import { useState } from 'react'
+﻿import OriginSelector from '../features/simulation/OriginSelector'
+import AnalysisModeSelector from '../features/simulation/AnalysisModeSelector'
+import type { AnalysisMode } from '../features/simulation/AnalysisModeSelector'
+
+import { useState } from 'react'
 import { AlertTriangle, Radar, LoaderCircle } from 'lucide-react'
 import { useUrbanData } from '../hooks/useUrbanData'
 import { blindspotApi } from '../services/api'
@@ -12,6 +16,9 @@ export default function CriticalSegmentsPage() {
 
   const [profileId, setProfileId] = useState('')
   const [results, setResults] = useState<CriticalSegment[]>([])
+  const [originIds, setOriginIds] = useState<string[]>([])
+  const [analysisMode, setAnalysisMode] = useState<AnalysisMode>('Verified')
+
   const [running, setRunning] = useState(false)
   const [completed, setCompleted] = useState(false)
   const [message, setMessage] = useState('')
@@ -22,8 +29,8 @@ export default function CriticalSegmentsPage() {
   async function analyze() {
     if (!network || !activeProfile) return
 
-    if (network.nodes.length > 50) {
-      setMessage('El análisis admite hasta 50 orígenes.')
+    if (originIds.length === 0 || originIds.length > 50) {
+      setMessage('Seleccioná entre 1 y 50 orígenes.')
       return
     }
 
@@ -36,7 +43,8 @@ export default function CriticalSegmentsPage() {
       const response = await blindspotApi.getCriticalSegments(
         network.zone.id,
         [activeProfile],
-        network.nodes.map(node => node.id)
+        originIds,
+        analysisMode
       )
 
       setResults(response)
@@ -100,8 +108,29 @@ export default function CriticalSegmentsPage() {
           </select>
         </label>
 
-        <button
-          disabled={running || !activeProfile}
+                <OriginSelector
+          network={network}
+          selected={originIds}
+          onChange={ids => {
+            setOriginIds(ids)
+            setResults([])
+            setCompleted(false)
+            setSelected([])
+          }}
+          disabled={running}
+        />
+
+        <AnalysisModeSelector
+          mode={analysisMode}
+          onChange={mode => {
+            setAnalysisMode(mode)
+            setResults([])
+            setCompleted(false)
+            setSelected([])
+          }}
+          disabled={running}
+        />
+<button disabled={running || !activeProfile || originIds.length === 0}
           onClick={() => void analyze()}
           className="flex items-center gap-3 rounded-lg bg-emerald-500 px-5 py-3 font-semibold text-slate-950"
         >
@@ -248,3 +277,5 @@ export default function CriticalSegmentsPage() {
     </div>
   )
 }
+
+

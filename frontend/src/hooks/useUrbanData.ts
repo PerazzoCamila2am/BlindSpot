@@ -33,7 +33,7 @@ export function useUrbanData() {
 
         const selectedZone =
           zones.find(zone => zone.id === savedId) ??
-          zones.find(zone => zone.name.includes('OpenStreetMap')) ??
+          (zones.find(zone => zone.name === 'Rosario Centro - OpenStreetMap V2') ?? zones.find(zone => zone.name.includes('OpenStreetMap'))) ??
           zones[0]
 
         const networkData =
@@ -66,4 +66,5 @@ export function useUrbanData() {
 
   return { network, profiles, scenarios, loading, error }
 }
+
 

@@ -22,11 +22,12 @@ export const blindspotApi = {
   async getCriticalSegments(
     zoneId: string,
     profileIds: string[],
-    originNodeIds: string[]
+    originNodeIds: string[],
+    analysisMode = 'Verified'
   ): Promise<CriticalSegment[]> {
     const response = await api.post<CriticalSegment[]>(
       `/zones/${zoneId}/critical-segments`,
-      { profileIds, originNodeIds },
+      { profileIds, originNodeIds, analysisMode },
       { timeout: 120000 }
     )
 
@@ -94,6 +95,7 @@ export const blindspotApi = {
     return response.data
   }
 }
+
 
 
 

@@ -1,4 +1,5 @@
-﻿using BlindSpot.Infrastructure.Geospatial;
+﻿using BlindSpot.Infrastructure.Health;
+using BlindSpot.Infrastructure.Geospatial;
 using BlindSpot.Application;
 using BlindSpot.Infrastructure;
 using BlindSpot.Infrastructure.Persistence;
@@ -14,7 +15,7 @@ builder.Services.AddProblemDetails();
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
-builder.Services.AddHealthChecks();
+builder.Services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("postgresql", timeout: TimeSpan.FromSeconds(5));
 
 builder.Services.AddApplication();
 
@@ -70,4 +71,5 @@ app.Run();
 public partial class Program
 {
 }
+
 

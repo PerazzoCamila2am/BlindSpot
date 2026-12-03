@@ -27,7 +27,7 @@ export default function ZoneSelector() {
 
   const selectedId = zones.some(zone => zone.id === savedId)
     ? savedId!
-    : zones.find(zone => zone.name.includes('OpenStreetMap'))?.id
+    : (zones.find(zone => zone.name === 'Rosario Centro - OpenStreetMap V2') ?? zones.find(zone => zone.name.includes('OpenStreetMap')))?.id
       ?? zones[0]?.id
       ?? ''
 
@@ -61,3 +61,4 @@ export default function ZoneSelector() {
     </label>
   )
 }
+
