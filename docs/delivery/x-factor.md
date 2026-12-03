@@ -120,3 +120,52 @@ Consultadas el 3 de diciembre de 2026.
 BlindSpot propone evolucionar desde una gestion reactiva
 de las barreras urbanas hacia una planificacion preventiva,
 cuantificable y optimizable.
+
+## Comparacion tecnica y trade-offs
+
+### Estrategias alternativas
+
+| Alternativa | Ventaja | Desventaja |
+|---|---|---|
+| Mapa colaborativo de accesibilidad | Permite conocer barreras reportadas | No resuelve por si mismo problemas de optimizacion temporal |
+| Motor de rutas accesibles | Facilita desplazamientos personalizados | Requiere datos confiables y actualizados |
+| Coordinacion de obras mediante calendarios | Facilita la organizacion operativa | No garantiza conservar la conectividad peatonal |
+| BlindSpot con grafos y CP-SAT | Permite evaluar y optimizar cierres simultaneos | Requiere modelado territorial y tiene mayor costo computacional |
+
+### Decisiones tecnicas internas
+
+| Decision | Beneficio | Costo o limitacion |
+|---|---|---|
+| Dijkstra | Obtiene recorridos minimos sobre grafos con pesos positivos | Debe ejecutarse repetidamente para diferentes condiciones |
+| CP-SAT | Permite modelar restricciones y buscar soluciones optimas | El espacio de soluciones crece con las intervenciones |
+| Precalculo de combinaciones | Simplifica el modelo de optimizacion | Requiere evaluar hasta 2^n combinaciones |
+| Horizonte temporal discreto | Facilita la simulacion diaria | No representa cierres por horas |
+| Datos OSM | Reduce el costo inicial de incorporacion geografica | No garantiza atributos de accesibilidad completos |
+| Clean Architecture | Facilita pruebas y separacion de responsabilidades | Introduce mayor estructura inicial |
+| PostgreSQL | Persistencia consistente y transaccional | Requiere administrar infraestructura de datos |
+
+### Alcance de la optimizacion
+
+Con ocho intervenciones existen hasta 256 subconjuntos
+de intervenciones activas.
+
+El limite del MVP controla el costo de precalcular
+las combinaciones de cierres.
+
+La busqueda CP-SAT puede producir una solucion factible
+sin demostrar necesariamente el optimo global.
+
+### Evaluacion critica
+
+El enfoque de BlindSpot resulta adecuado cuando se necesita
+anticipar el impacto combinado de intervenciones urbanas.
+
+No sustituye aplicaciones de navegacion individual ni sistemas
+municipales completos de gestion de obras.
+
+Su principal fortaleza es la incorporacion de la conectividad
+peatonal como objetivo de optimizacion.
+
+Su principal limitacion es la dependencia de datos territoriales
+confiables y el crecimiento del costo computacional.
+
