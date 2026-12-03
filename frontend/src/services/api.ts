@@ -1,4 +1,5 @@
-﻿import type { CriticalSegment } from '../types/blindspot'
+﻿import { getSession, clearSession } from './session'
+import type { CriticalSegment } from '../types/blindspot'
 import axios from 'axios'
 import type {
   Zone,
@@ -18,15 +19,38 @@ const api = axios.create({
   }
 })
 
+api.interceptors.request.use(config => {
+  const session = getSession()
+
+  if (session) {
+    config.headers.Authorization = `Bearer ${session.accessToken}`
+  }
+
+  return config
+})
+
+api.interceptors.response.use(
+  response => response,
+  error => {
+    if (error.response?.status === 401 && getSession()) {
+      clearSession()
+      window.location.reload()
+    }
+
+    return Promise.reject(error)
+  }
+)
+
 export const blindspotApi = {
   async getCriticalSegments(
     zoneId: string,
     profileIds: string[],
-    originNodeIds: string[]
+    originNodeIds: string[],
+    analysisMode = 'Verified'
   ): Promise<CriticalSegment[]> {
     const response = await api.post<CriticalSegment[]>(
       `/zones/${zoneId}/critical-segments`,
-      { profileIds, originNodeIds },
+      { profileIds, originNodeIds, analysisMode },
       { timeout: 120000 }
     )
 
@@ -94,6 +118,8 @@ export const blindspotApi = {
     return response.data
   }
 }
+
+
 
 
 

@@ -1,4 +1,4 @@
-using BlindSpot.Domain.Entities;
+﻿using BlindSpot.Domain.Entities;
 using BlindSpot.Domain.Enums;
 using BlindSpot.Domain.Services;
 using BlindSpot.Domain.ValueObjects;
@@ -29,7 +29,9 @@ public sealed class DatabaseSeeder
                 DefaultAccessibilityProfiles.Create());
         }
 
-        if (!await _context.UrbanZones.AnyAsync(cancellationToken))
+        if (!await _context.UrbanZones.AnyAsync(
+            zone => zone.Name == "Rosario Centro - Demo",
+            cancellationToken))
         {
             var zone = new UrbanZone(
                 "Rosario Centro - Demo",
@@ -140,3 +142,4 @@ public sealed class DatabaseSeeder
         await transaction.CommitAsync(cancellationToken);
     }
 }
+

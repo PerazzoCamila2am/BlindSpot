@@ -1,4 +1,6 @@
-﻿using BlindSpot.Application.Features.Analytics.Queries;
+﻿using BlindSpot.Presentation.Security;
+using Microsoft.AspNetCore.Authorization;
+using BlindSpot.Application.Features.Analytics.Queries;
 using BlindSpot.Domain.ValueObjects;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -17,6 +19,7 @@ public sealed class CriticalSegmentsController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Policy = BlindSpotRoles.PlanningPolicy)]
     [ProducesResponseType(
         typeof(IReadOnlyList<CriticalSegmentResult>), 200)]
     [ProducesResponseType(typeof(ProblemDetails), 400)]
@@ -44,3 +47,5 @@ public sealed class CriticalSegmentsController : ControllerBase
                     : 400);
     }
 }
+
+

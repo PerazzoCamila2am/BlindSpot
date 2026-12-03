@@ -1,16 +1,70 @@
-﻿openapi: 3.1.0
+openapi: 3.1.0
 
 info:
   title: BlindSpot API
   version: 1.0.0
   description: Urban Impact and Accessibility Management API
 
+security:
+  - bearerAuth: []
+
 paths:
+  /api/auth/login:
+    post:
+      operationId: login
+      summary: Authenticate institutional user
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username:
+                  type: string
+                  maxLength: 100
+                password:
+                  type: string
+                  format: password
+                  maxLength: 256
+      responses:
+        '200':
+          description: Authentication successful
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [accessToken, username, role]
+                properties:
+                  accessToken:
+                    type: string
+                  username:
+                    type: string
+                  role:
+                    type: string
+                    enum: [Administrator, Planner, Viewer]
+        '400':
+          description: Invalid login request
+        '401':
+          description: Invalid credentials
+        '429':
+          description: Too many login attempts
+
   /api/zones:
     get:
       operationId: getZones
       summary: Get available urban zones
       responses:
+        '401':
+          description: Authentication required
+        '429':
+          description: Request limit exceeded
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '200':
           description: Available urban zones
           content:
@@ -32,6 +86,14 @@ paths:
             type: string
             format: uuid
       responses:
+        '401':
+          description: Authentication required
+        '429':
+          description: Request limit exceeded
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '200':
           description: Pedestrian network
           content:
@@ -48,6 +110,14 @@ paths:
       operationId: getProfiles
       summary: Get mobility profiles
       responses:
+        '401':
+          description: Authentication required
+        '429':
+          description: Request limit exceeded
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '200':
           description: Available mobility profiles
           content:
@@ -61,6 +131,14 @@ paths:
     get:
       operationId: getScenarios
       responses:
+        '401':
+          description: Authentication required
+        '429':
+          description: Request limit exceeded
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '200':
           description: Available scenarios
           content:
@@ -78,6 +156,16 @@ paths:
             schema:
               $ref: '#/components/schemas/CreateScenarioRequest'
       responses:
+        '401':
+          description: Authentication required
+        '403':
+          description: Insufficient planning permissions
+        '429':
+          description: Request limit exceeded
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '201':
           description: Scenario created
           content:
@@ -100,6 +188,14 @@ paths:
             type: string
             format: uuid
       responses:
+        '401':
+          description: Authentication required
+        '429':
+          description: Request limit exceeded
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '200':
           description: Scenario found
           content:
@@ -128,6 +224,16 @@ paths:
             schema:
               $ref: '#/components/schemas/SimulationRequest'
       responses:
+        '401':
+          description: Authentication required
+        '403':
+          description: Insufficient planning permissions
+        '429':
+          description: Request limit exceeded
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '200':
           description: Simulation result
           content:
@@ -177,7 +283,21 @@ paths:
                   minimum: 1
                   maximum: 30
                   default: 15
+                analysisMode:
+                  type: string
+                  enum: [Verified, Exploratory]
+                  default: Verified
       responses:
+        '401':
+          description: Authentication required
+        '403':
+          description: Insufficient planning permissions
+        '429':
+          description: Request limit exceeded
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '200':
           description: Optimization result
           content:
@@ -207,6 +327,16 @@ paths:
             schema:
               $ref: '#/components/schemas/SimulationRequest'
       responses:
+        '401':
+          description: Authentication required
+        '403':
+          description: Insufficient planning permissions
+        '429':
+          description: Request limit exceeded
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '200':
           description: Critical segment analysis
           content:
@@ -221,6 +351,11 @@ paths:
           description: Zone not found
 
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
   schemas:
     Zone:
       type: object
@@ -295,6 +430,14 @@ components:
         isSurfaceStable:
           type: [boolean, 'null']
 
+        streetName:
+          type: [string, 'null']
+        osmWayId:
+          type: [integer, 'null']
+          format: int64
+        isEstimatedGeometry:
+          type: boolean
+
     Destination:
       type: object
       properties:
@@ -310,6 +453,14 @@ components:
           type: string
         isEssential:
           type: boolean
+
+        sourceLatitude:
+          type: [number, 'null']
+        sourceLongitude:
+          type: [number, 'null']
+        osmNodeId:
+          type: [integer, 'null']
+          format: int64
 
     Profile:
       type: object
@@ -428,9 +579,17 @@ components:
             type: string
             format: uuid
 
+        analysisMode:
+          type: string
+          enum: [Verified, Exploratory]
+          default: Verified
+
     SimulationResult:
       type: object
       properties:
+        analysisMode:
+          type: string
+          enum: [Verified, Exploratory]
         scenarioId:
           type: string
           format: uuid
@@ -573,3 +732,83 @@ components:
         weightedCost:
           type: integer
           format: int64
+
+
+
+
+
+
+
+    RouteResult:
+      type: object
+      properties:
+        isReachable:
+          type: boolean
+        distanceMeters:
+          type: [number, 'null']
+        nodeIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        segmentIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+
+    RouteImpact:
+      type: object
+      properties:
+        originNodeId:
+          type: string
+          format: uuid
+        destinationId:
+          type: string
+          format: uuid
+        destinationNodeId:
+          type: string
+          format: uuid
+        destinationName:
+          type: string
+        isEssential:
+          type: boolean
+        baselineRoute:
+          $ref: '#/components/schemas/RouteResult'
+        impactedRoute:
+          $ref: '#/components/schemas/RouteResult'
+        isLost:
+          type: boolean
+        additionalDistanceMeters:
+          type: [number, 'null']
+
+
+    ProblemDetails:
+      type: object
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+        traceId:
+          type: string
+      additionalProperties: true
+
+    ValidationProblemDetails:
+      allOf:
+        - $ref: '#/components/schemas/ProblemDetails'
+        - type: object
+          properties:
+            errors:
+              type: object
+              additionalProperties:
+                type: array
+                items:
+                  type: string
+

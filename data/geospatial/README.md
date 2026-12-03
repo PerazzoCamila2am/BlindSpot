@@ -22,3 +22,16 @@ East: -60.6380
 - Estimated connections must be distinguished from confirmed infrastructure.
 - Destination locations do not guarantee accessible entrances.
 - The dataset does not certify regulatory compliance.
+
+## Accessibility attribute interpretation
+
+- Width measurements are interpreted in meters.
+- Incline percentages are interpreted as absolute slope.
+- Step counts must be non-negative.
+- Surface stability is an estimated classification.
+- Missing or ambiguous measurements remain unknown.
+- Kerb nodes do not automatically imply accessible ramps.
+- OpenStreetMap data does not replace physical inspection.
+- Estimated sidewalk geometry follows road centerlines.
+- Destination associations do not certify accessible entrances.
+

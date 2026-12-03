@@ -27,7 +27,7 @@ public sealed record DestinationDto(
     Guid NodeId,
     string Name,
     string Type,
-    bool IsEssential);
+    bool IsEssential, double? SourceLatitude = null, double? SourceLongitude = null, long? OsmNodeId = null);
 
 public sealed record NetworkDto(
     ZoneDto Zone,
@@ -44,4 +44,5 @@ public sealed record ProfileDto(
     int? MaximumSteps,
     bool RequiresCurbRamp,
     bool RequiresStableSurface);
+
 

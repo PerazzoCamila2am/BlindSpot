@@ -1,0 +1,14 @@
+.git
+.github
+.vs
+**/bin
+**/obj
+**/node_modules
+**/dist
+TestResults
+**/TestResults
+.env
+.env.*
+*.user
+*.suo
+*.trx

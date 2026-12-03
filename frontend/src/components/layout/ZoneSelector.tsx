@@ -1,9 +1,11 @@
-﻿import { useEffect, useState } from 'react'
+﻿import { useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 import { blindspotApi } from '../../services/api'
 import type { Zone } from '../../types/blindspot'
 import { MapPin } from 'lucide-react'
 
 export default function ZoneSelector() {
+  const navigate = useNavigate()
   const [zones, setZones] = useState<Zone[]>([])
   const [error, setError] = useState(false)
 
@@ -27,7 +29,7 @@ export default function ZoneSelector() {
 
   const selectedId = zones.some(zone => zone.id === savedId)
     ? savedId!
-    : zones.find(zone => zone.name.includes('OpenStreetMap'))?.id
+    : (zones.find(zone => zone.name === 'Rosario Centro - OpenStreetMap V2') ?? zones.find(zone => zone.name.includes('OpenStreetMap')))?.id
       ?? zones[0]?.id
       ?? ''
 
@@ -48,7 +50,8 @@ export default function ZoneSelector() {
             event.target.value
           )
 
-          window.location.href = '/'
+          window.dispatchEvent(new Event('blindspot-zone-changed'))
+          navigate('/')
         }}
         className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
       >
@@ -61,3 +64,5 @@ export default function ZoneSelector() {
     </label>
   )
 }
+
+

@@ -100,6 +100,15 @@ public sealed class PedestrianSegment
 
         IsEstimatedGeometry = isEstimatedGeometry;
     }
+
+    public void UpdateAccessibility(
+        AccessibilityAttributes accessibility)
+    {
+        ArgumentNullException.ThrowIfNull(accessibility);
+
+        Accessibility = accessibility;
+    }
 }
+
 
 

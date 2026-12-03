@@ -1,4 +1,5 @@
-﻿using BlindSpot.Application.Abstractions.Persistence;
+﻿using BlindSpot.Domain.Enums;
+using BlindSpot.Application.Abstractions.Persistence;
 using BlindSpot.Application.Common;
 using BlindSpot.Domain.Services;
 using BlindSpot.Domain.ValueObjects;
@@ -9,7 +10,7 @@ namespace BlindSpot.Application.Features.Analytics.Queries;
 
 public sealed record CriticalSegmentsRequest(
     Guid[] ProfileIds,
-    Guid[] OriginNodeIds);
+    Guid[] OriginNodeIds, string AnalysisMode = "Verified");
 
 public sealed record GetCriticalSegmentsQuery(
     Guid ZoneId,
@@ -27,6 +28,10 @@ public sealed class GetCriticalSegmentsQueryValidator
 
         When(x => x.Data is not null, () =>
         {
+            RuleFor(x => x.Data.AnalysisMode)
+                .Must(mode => mode is "Verified" or "Exploratory")
+                .WithMessage("Invalid analysis mode.");
+
             RuleFor(x => x.Data.ProfileIds)
                 .NotEmpty()
                 .Must(ids => ids is not null &&
@@ -121,7 +126,8 @@ public sealed class GetCriticalSegmentsQueryHandler
             network,
             profiles,
             request.Data.OriginNodeIds,
-            cancellationToken);
+            cancellationToken,
+            Enum.Parse<AnalysisMode>(request.Data.AnalysisMode));
 
         return Result<IReadOnlyList<CriticalSegmentResult>>
             .Success(result);
@@ -135,3 +141,4 @@ public sealed class GetCriticalSegmentsQueryHandler
             .Failure(new Error(code, message));
     }
 }
+

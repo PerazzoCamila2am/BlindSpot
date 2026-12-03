@@ -35,6 +35,9 @@ export interface Destination {
   name: string;
   type: string;
   isEssential: boolean;
+  sourceLatitude?: number | null;
+  sourceLongitude?: number | null;
+  osmNodeId?: number | null;
 }
 
 export interface UrbanNetwork {
@@ -171,5 +174,7 @@ export interface CriticalSegment {
   additionalDistanceMeters: number;
   weightedCost: number;
 }
+
+
 
 
