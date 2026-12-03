@@ -89,7 +89,7 @@ public sealed class OsmNetworkBuilder
                     toNode,
                     distance,
                     type,
-                    new AccessibilityAttributes(),
+                    OsmAccessibilityMapper.Map(way.Tags),
                     VerificationStatus.Unverified);
 
                 segment.SetGeographicMetadata(
@@ -103,6 +103,21 @@ public sealed class OsmNetworkBuilder
 
         foreach (var osmNode in dataset.Nodes.Values)
         {
+            var candidateAmenity =
+                osmNode.Tags.GetValueOrDefault("amenity", "");
+
+            if (candidateAmenity is not (
+                "pharmacy" or "hospital" or "clinic"
+                or "school" or "bank" or "theatre"))
+            {
+                continue;
+            }
+
+            if (string.IsNullOrWhiteSpace(
+                osmNode.Tags.GetValueOrDefault("name")))
+            {
+                continue;
+            }
             var nearest = nodes.Values
                 .Select(candidate => new
                 {
@@ -177,6 +192,8 @@ public sealed class OsmNetworkBuilder
         }
     }
 }
+
+
 
 
 
