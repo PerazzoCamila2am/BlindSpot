@@ -55,6 +55,20 @@ Los destinos esenciales reciben una ponderación superior.
 
 Una solución factible no implica necesariamente que el óptimo global haya sido demostrado.
 
+### Resultado experimental de optimización
+
+En un escenario controlado con dos intervenciones simultáneas,
+tres perfiles de movilidad y un horizonte de siete días,
+BlindSpot obtuvo:
+
+- Costo ponderado original: 100.
+- Costo ponderado optimizado: 88.
+- Reducción del impacto: 12%.
+- Optimalidad matemática confirmada por CP-SAT.
+- Conservación de todas las intervenciones y sus duraciones.
+
+[Consultar evidencia de la demostración](docs/delivery/demo/demo-report.md).
+
 ## 5. Indicador ARI
 
 Accessibility Retention Index.
@@ -317,6 +331,7 @@ https://www.openstreetmap.org/copyright
 ---
 
 **BlindSpot — Una ciudad accesible empieza antes de construirla.**
+
 
 
 

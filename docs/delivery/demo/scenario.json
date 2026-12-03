@@ -1,0 +1,31 @@
+﻿{
+    "id":  "153a6d29-bbee-456a-81aa-ccc5fa6ee8e3",
+    "zoneId":  "0aeb6b66-bd6b-44d7-a01e-b841f3c1be8d",
+    "name":  "BlindSpot - Demostracion Final",
+    "startDate":  "2026-12-04",
+    "endDate":  "2026-12-11",
+    "interventions":  [
+                          {
+                              "id":  "03ae8047-67de-447a-9654-34a803eb37cd",
+                              "name":  "Reparacion de vereda",
+                              "type":  "SidewalkRepair",
+                              "startDate":  "2026-12-04",
+                              "endDate":  "2026-12-06",
+                              "durationDays":  2,
+                              "blockedSegmentIds":  [
+                                                        "0c54c32e-0894-4950-92d2-b9737b7f1f4f"
+                                                    ]
+                          },
+                          {
+                              "id":  "a78172c4-0425-4520-943b-b15e695a14d0",
+                              "name":  "Mantenimiento de infraestructura",
+                              "type":  "UtilityMaintenance",
+                              "startDate":  "2026-12-04",
+                              "endDate":  "2026-12-06",
+                              "durationDays":  2,
+                              "blockedSegmentIds":  [
+                                                        "b6da6356-b269-45f8-a0ab-3bb1bdcc5713"
+                                                    ]
+                          }
+                      ]
+}
