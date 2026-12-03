@@ -229,6 +229,8 @@ El objetivo de accesibilidad es WCAG 2.2 AA, sin afirmar una certificación inte
 - [Auditoría de seguridad](docs/quality/owasp-security-audit.md)
 - [Auditoría de accesibilidad](docs/quality/accessibility-audit.md)
 - [Gestión Scrum](docs/scrum/)
+- [X-Factor y análisis competitivo](docs/delivery/x-factor.md)
+- [Roadmap de evolución](docs/delivery/product-roadmap.md)
 
 ## 16. Metodología
 
@@ -303,3 +305,4 @@ https://www.openstreetmap.org/copyright
 ---
 
 **BlindSpot — Una ciudad accesible empieza antes de construirla.**
+
