@@ -39,5 +39,39 @@ public sealed class Destination
         Type = type;
         IsEssential = isEssential;
     }
+
+    public double? SourceLatitude { get; private set; }
+
+    public double? SourceLongitude { get; private set; }
+
+    public long? OsmNodeId { get; private set; }
+
+    public void SetGeographicLocation(
+        double latitude,
+        double longitude,
+        long osmNodeId)
+    {
+        if (!double.IsFinite(latitude) ||
+            latitude < -90 || latitude > 90)
+        {
+            throw new ArgumentOutOfRangeException(nameof(latitude));
+        }
+
+        if (!double.IsFinite(longitude) ||
+            longitude < -180 || longitude > 180)
+        {
+            throw new ArgumentOutOfRangeException(nameof(longitude));
+        }
+
+        if (osmNodeId <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(osmNodeId));
+        }
+
+        SourceLatitude = latitude;
+        SourceLongitude = longitude;
+        OsmNodeId = osmNodeId;
+    }
 }
+
 

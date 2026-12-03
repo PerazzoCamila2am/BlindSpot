@@ -78,6 +78,11 @@ if (app.Environment.IsDevelopment())
             .GetRequiredService<OsmAccessibilityUpdater>();
 
         await updater.UpdateAsync(refreshPath);
+
+        var destinationUpdater = scope.ServiceProvider
+            .GetRequiredService<OsmDestinationUpdater>();
+
+        await destinationUpdater.UpdateAsync(refreshPath);
     }
 }
 
@@ -86,6 +91,7 @@ app.Run();
 public partial class Program
 {
 }
+
 
 
 

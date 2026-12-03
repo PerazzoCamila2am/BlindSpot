@@ -73,6 +73,15 @@ namespace BlindSpot.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("NodeId")
                         .HasColumnType("uuid");
 
+                    b.Property<long?>("OsmNodeId")
+                        .HasColumnType("bigint");
+
+                    b.Property<double?>("SourceLatitude")
+                        .HasColumnType("double precision");
+
+                    b.Property<double?>("SourceLongitude")
+                        .HasColumnType("double precision");
+
                     b.Property<string>("Type")
                         .IsRequired()
                         .HasMaxLength(40)

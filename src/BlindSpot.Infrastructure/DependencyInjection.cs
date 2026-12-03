@@ -33,10 +33,12 @@ public static class DependencyInjection
 
         services.AddScoped<OsmNetworkImporter>();
         services.AddScoped<OsmAccessibilityUpdater>();
+        services.AddScoped<OsmDestinationUpdater>();
 
         return services;
     }
 }
+
 
 
 

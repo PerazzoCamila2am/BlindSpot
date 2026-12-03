@@ -162,11 +162,18 @@ public sealed class OsmNetworkBuilder
                 continue;
             }
 
-            network.AddDestination(new Destination(
+            var destination = new Destination(
                 node,
                 name,
                 type.Value,
-                amenity is "pharmacy" or "hospital" or "clinic"));
+                amenity is "pharmacy" or "hospital" or "clinic");
+
+            destination.SetGeographicLocation(
+                osmNode.Latitude,
+                osmNode.Longitude,
+                osmNode.Id);
+
+            network.AddDestination(destination);
         }
 
         return network;
@@ -192,6 +199,7 @@ public sealed class OsmNetworkBuilder
         }
     }
 }
+
 
 
 

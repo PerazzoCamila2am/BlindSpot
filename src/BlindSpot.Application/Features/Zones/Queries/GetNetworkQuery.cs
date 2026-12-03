@@ -82,7 +82,7 @@ public sealed class GetNetworkQueryHandler
                 destination.NodeId,
                 destination.Name,
                 destination.Type.ToString(),
-                destination.IsEssential))
+                destination.IsEssential, destination.SourceLatitude, destination.SourceLongitude, destination.OsmNodeId))
             .ToArray();
 
         return Result<NetworkDto>.Success(
@@ -93,4 +93,5 @@ public sealed class GetNetworkQueryHandler
                 destinations));
     }
 }
+
 
