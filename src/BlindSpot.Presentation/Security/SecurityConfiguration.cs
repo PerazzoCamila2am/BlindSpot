@@ -32,20 +32,14 @@ public static class SecurityConfiguration
                             });
                     });
 
-            options.AddPolicy("computational", context =>
-            {
-                var client =
-                    context.Connection.RemoteIpAddress?.ToString()
-                    ?? "unknown";
-
-                return RateLimitPartition.GetConcurrencyLimiter(
-                    client,
+            options.AddPolicy("computational", _ =>
+                RateLimitPartition.GetConcurrencyLimiter(
+                    "global-computational",
                     _ => new ConcurrencyLimiterOptions
                     {
-                        PermitLimit = 2,
+                        PermitLimit = 4,
                         QueueLimit = 0
-                    });
-            });
+                    }));
 
             options.OnRejected = async (context, cancellationToken) =>
             {
@@ -60,3 +54,4 @@ public static class SecurityConfiguration
         return services;
     }
 }
+
