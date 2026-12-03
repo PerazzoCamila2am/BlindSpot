@@ -4,13 +4,21 @@
 
 $ErrorActionPreference = "Stop"
 
+$credential = Get-Credential `
+    -UserName "planner" `
+    -Message "BlindSpot benchmark credentials"
+
+if ($null -eq $credential) {
+    throw "Credentials are required."
+}
+
 $login = Invoke-RestMethod `
     -Uri "$BaseUrl/api/auth/login" `
     -Method Post `
     -ContentType "application/json" `
     -Body (@{
-        username = "planner"
-        password = "Bs!Planner#4mX83"
+        username = $credential.UserName
+        password = $credential.GetNetworkCredential().Password
     } | ConvertTo-Json)
 
 $headers = @{
@@ -228,3 +236,4 @@ $results |
     } | Format-Table -AutoSize
 
 Write-Host "`nResults saved to: $output" -ForegroundColor Green
+
