@@ -11,6 +11,8 @@ public sealed class BlindSpotApiFactory
     {
         builder.UseEnvironment("Testing");
 
+        TestAuthentication.Configure(builder);
+
         builder.UseSetting(
             "ConnectionStrings:DefaultConnection",
             Environment.GetEnvironmentVariable(
@@ -24,3 +26,4 @@ public sealed class BlindSpotApiFactory
         builder.UseSetting("RefreshOsmPath", "");
     }
 }
+

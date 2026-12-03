@@ -17,6 +17,7 @@ public sealed class BusinessWorkflowTests
             await factory.InitializeDatabaseAsync();
 
             using var client = factory.CreateClient();
+            await TestAuthentication.AuthenticateAsync(client);
 
             using var zones = await GetJson(
                 client, "/api/zones");
@@ -209,3 +210,4 @@ public sealed class BusinessWorkflowTests
             await response.Content.ReadAsStringAsync());
     }
 }
+

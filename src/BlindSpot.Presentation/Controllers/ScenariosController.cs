@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.RateLimiting;
+﻿using BlindSpot.Presentation.Security;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.RateLimiting;
 using BlindSpot.Application.Common;
 using BlindSpot.Application.Features.Scenarios.Commands;
 using BlindSpot.Application.Features.Scenarios.DTOs;
@@ -53,6 +55,7 @@ public sealed class ScenariosController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Policy = BlindSpotRoles.PlanningPolicy)]
     [ProducesResponseType(typeof(ScenarioDto), 201)]
     [ProducesResponseType(typeof(ProblemDetails), 400)]
     [ProducesResponseType(typeof(ProblemDetails), 404)]
@@ -76,6 +79,7 @@ public sealed class ScenariosController : ControllerBase
     }
 
     [HttpPost("{scenarioId}/simulate")]
+    [Authorize(Policy = BlindSpotRoles.PlanningPolicy)]
     [EnableRateLimiting("computational")]
     [ProducesResponseType(typeof(ScenarioSimulationResult), 200)]
     [ProducesResponseType(typeof(ProblemDetails), 400)]
@@ -109,4 +113,6 @@ public sealed class ScenariosController : ControllerBase
             statusCode: status);
     }
 }
+
+
 

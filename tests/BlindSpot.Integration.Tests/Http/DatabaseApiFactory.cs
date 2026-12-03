@@ -33,6 +33,8 @@ public sealed class DatabaseApiFactory
     {
         builder.UseEnvironment("Testing");
 
+        TestAuthentication.Configure(builder);
+
         builder.UseSetting(
             "ConnectionStrings:DefaultConnection",
             _connectionString);
@@ -67,3 +69,4 @@ public sealed class DatabaseApiFactory
         await context.Database.EnsureDeletedAsync();
     }
 }
+

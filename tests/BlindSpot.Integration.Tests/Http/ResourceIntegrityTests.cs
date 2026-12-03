@@ -16,6 +16,7 @@ public sealed class ResourceIntegrityTests
             await factory.InitializeDatabaseAsync();
 
             using var client = factory.CreateClient();
+            await TestAuthentication.AuthenticateAsync(client);
 
             using var zone = await client.GetAsync(
                 $"/api/zones/{Guid.NewGuid()}/network");
@@ -50,3 +51,4 @@ public sealed class ResourceIntegrityTests
         }
     }
 }
+

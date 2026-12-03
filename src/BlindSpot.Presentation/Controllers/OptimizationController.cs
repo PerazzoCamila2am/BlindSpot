@@ -1,4 +1,6 @@
-﻿using BlindSpot.Application.Features.Optimizations.DTOs;
+﻿using BlindSpot.Presentation.Security;
+using Microsoft.AspNetCore.Authorization;
+using BlindSpot.Application.Features.Optimizations.DTOs;
 using BlindSpot.Application.Features.Optimizations.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -17,6 +19,7 @@ public sealed class OptimizationController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Policy = BlindSpotRoles.PlanningPolicy)]
     [ProducesResponseType(typeof(OptimizationResponse), 200)]
     [ProducesResponseType(typeof(ProblemDetails), 400)]
     [ProducesResponseType(typeof(ProblemDetails), 404)]
@@ -49,3 +52,5 @@ public sealed class OptimizationController : ControllerBase
             statusCode: status);
     }
 }
+
+

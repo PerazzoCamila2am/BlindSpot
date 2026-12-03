@@ -25,6 +25,7 @@ public static class AuthenticationConfiguration
         services.Configure<JwtSettings>(section);
 
         services.AddScoped<JwtTokenService>();
+        services.AddScoped<ConfiguredUserService>();
 
         services.AddAuthentication(
             JwtBearerDefaults.AuthenticationScheme)
@@ -66,3 +67,4 @@ public static class AuthenticationConfiguration
         return services;
     }
 }
+

@@ -13,6 +13,7 @@ public sealed class ApiValidationTests
         using var factory = new BlindSpotApiFactory();
 
         using var client = factory.CreateClient();
+        await TestAuthentication.AuthenticateAsync(client);
 
         using var response = await client.PostAsJsonAsync(
             "/api/scenarios",
@@ -48,6 +49,7 @@ public sealed class ApiValidationTests
         using var factory = new BlindSpotApiFactory();
 
         using var client = factory.CreateClient();
+        await TestAuthentication.AuthenticateAsync(client);
 
         using var response = await client.GetAsync(
             "/api/zones/not-a-guid/network");
@@ -63,6 +65,7 @@ public sealed class ApiValidationTests
         using var factory = new BlindSpotApiFactory();
 
         using var client = factory.CreateClient();
+        await TestAuthentication.AuthenticateAsync(client);
 
         using var response = await client.GetAsync(
             "/api/nonexistent");
@@ -78,6 +81,7 @@ public sealed class ApiValidationTests
         using var factory = new BlindSpotApiFactory();
 
         using var client = factory.CreateClient();
+        await TestAuthentication.AuthenticateAsync(client);
 
         var scenarioId = Guid.NewGuid();
 
@@ -95,3 +99,4 @@ public sealed class ApiValidationTests
             response.StatusCode);
     }
 }
+

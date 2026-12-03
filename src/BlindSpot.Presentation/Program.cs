@@ -12,6 +12,9 @@ builder.Services.AddControllers();
 
 builder.Services.AddBlindSpotSecurity();
 
+builder.Services.AddBlindSpotAuthentication(
+    builder.Configuration);
+
 builder.WebHost.ConfigureKestrel(options =>
 {
     options.AddServerHeader = false;
@@ -48,6 +51,10 @@ app.UseRouting();
 
 app.UseRateLimiter();
 
+app.UseAuthentication();
+
+app.UseAuthorization();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -65,7 +72,7 @@ if (app.Environment.IsDevelopment())
 
 app.MapHealthChecks("/health");
 
-app.MapControllers();
+app.MapControllers().RequireAuthorization();
 
 if (app.Environment.IsDevelopment())
 {
@@ -107,6 +114,7 @@ app.Run();
 public partial class Program
 {
 }
+
 
 
 
