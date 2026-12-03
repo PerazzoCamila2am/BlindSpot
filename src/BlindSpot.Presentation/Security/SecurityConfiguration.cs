@@ -41,6 +41,18 @@ public static class SecurityConfiguration
                         QueueLimit = 0
                     }));
 
+            options.AddPolicy("login", context =>
+                RateLimitPartition.GetFixedWindowLimiter(
+                    context.Connection.RemoteIpAddress?.ToString()
+                        ?? "unknown",
+                    _ => new FixedWindowRateLimiterOptions
+                    {
+                        PermitLimit = 5,
+                        Window = TimeSpan.FromMinutes(1),
+                        QueueLimit = 0,
+                        AutoReplenishment = true
+                    }));
+
             options.OnRejected = async (context, cancellationToken) =>
             {
                 await Results.Problem(
@@ -54,4 +66,5 @@ public static class SecurityConfiguration
         return services;
     }
 }
+
 
