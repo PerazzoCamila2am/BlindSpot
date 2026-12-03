@@ -1,4 +1,4 @@
-﻿using Xunit;
+using Xunit;
 
 namespace BlindSpot.Integration.Tests.Http;
 
@@ -7,7 +7,7 @@ public sealed class SecurityHeaderTests
     [Theory]
     [InlineData("X-Content-Type-Options", "nosniff")]
     [InlineData("X-Frame-Options", "DENY")]
-    [InlineData("Referrer-Policy", "no-referrer")]
+    [InlineData("Referrer-Policy", "strict-origin-when-cross-origin")]
     public async Task ResponsesContainSecurityHeaders(
         string header,
         string expectedValue)

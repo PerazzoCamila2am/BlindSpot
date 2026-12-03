@@ -1,4 +1,4 @@
-﻿namespace BlindSpot.Presentation.Middleware;
+namespace BlindSpot.Presentation.Middleware;
 
 public sealed class SecurityHeadersMiddleware(
     RequestDelegate next)
@@ -13,7 +13,7 @@ public sealed class SecurityHeadersMiddleware(
 
             headers["X-Frame-Options"] = "DENY";
 
-            headers["Referrer-Policy"] = "no-referrer";
+            headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
 
             headers["Permissions-Policy"] =
                 "camera=(), microphone=(), geolocation=()";
