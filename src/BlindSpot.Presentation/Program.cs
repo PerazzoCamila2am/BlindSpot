@@ -62,6 +62,17 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint(
+            "/openapi/v1.json",
+            "BlindSpot API v1");
+
+        options.RoutePrefix = "swagger";
+
+        options.DocumentTitle = "BlindSpot API Documentation";
+    });
+
     if (app.Configuration.GetValue<bool>("SeedDemoData"))
     {
         using var scope = app.Services.CreateScope();
@@ -117,6 +128,7 @@ app.Run();
 public partial class Program
 {
 }
+
 
 
 

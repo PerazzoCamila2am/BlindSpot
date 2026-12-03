@@ -191,6 +191,16 @@ Estos resultados corresponden a un escenario de prueba acotado y no constituyen 
 
 ## 13. Calidad y seguridad
 
+**176 pruebas automatizadas aprobadas, 0 fallidas y 0 omitidas.**
+
+| Proyecto | Pruebas aprobadas |
+|---|---:|
+| Domain.Tests | 118 |
+| Application.Tests | 4 |
+| Architecture.Tests | 8 |
+| Integration.Tests | 46 |
+| Total | 176 |
+
 - Pruebas unitarias de dominio y aplicación.
 - Pruebas de dependencias arquitectónicas.
 - Pruebas de integración HTTP y PostgreSQL.
@@ -226,6 +236,8 @@ El objetivo de accesibilidad es WCAG 2.2 AA, sin afirmar una certificación inte
 - [Arquitectura técnica](docs/architecture/)
 - [Investigación](docs/research/)
 - [Evaluación de rendimiento](docs/quality/performance-report.md)
+- [Informe de pruebas automatizadas](docs/quality/final-test-report.md)
+- [Plan de evolución ejecutivo](docs/delivery/evolution-plan.md)
 - [Auditoría de seguridad](docs/quality/owasp-security-audit.md)
 - [Auditoría de accesibilidad](docs/quality/accessibility-audit.md)
 - [Gestión Scrum](docs/scrum/)
@@ -305,4 +317,5 @@ https://www.openstreetmap.org/copyright
 ---
 
 **BlindSpot — Una ciudad accesible empieza antes de construirla.**
+
 
