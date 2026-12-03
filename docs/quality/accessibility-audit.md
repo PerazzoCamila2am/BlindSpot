@@ -39,3 +39,32 @@ simulation results provide complementary representations.
 Automated checks are complementary to manual testing.
 A Lighthouse score alone does not demonstrate full
 WCAG compliance.
+
+## Final accessibility assessment
+
+The initial automated Lighthouse evaluation of the login
+page reported an accessibility score of 95/100.
+
+Subsequent improvements included:
+
+- Increased password visibility button target size.
+- Improved spacing between interactive controls.
+- Visible keyboard focus indicators.
+- Accessible form labels.
+- Complementary textual representations of map information.
+- Role-based interface restrictions.
+
+## Remaining validation
+
+- Comprehensive screen reader testing.
+- Complete authenticated workflow accessibility assessment.
+- Verification across different mobile devices.
+- Independent WCAG 2.2 AA compliance assessment.
+
+## Final scope
+
+Accessibility considerations were incorporated into the MVP.
+
+Full accessibility compliance has not been independently
+demonstrated and remains part of the product evolution plan.
+
