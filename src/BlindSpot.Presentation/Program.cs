@@ -1,4 +1,5 @@
-﻿using BlindSpot.Infrastructure.Health;
+﻿using BlindSpot.Presentation.Security;
+using BlindSpot.Infrastructure.Health;
 using BlindSpot.Infrastructure.Geospatial;
 using BlindSpot.Application;
 using BlindSpot.Infrastructure;
@@ -8,6 +9,15 @@ using BlindSpot.Presentation.Middleware;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+
+builder.Services.AddBlindSpotSecurity();
+
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.AddServerHeader = false;
+
+    options.Limits.MaxRequestBodySize = 1024 * 1024;
+});
 
 builder.Services.AddOpenApi();
 
@@ -31,6 +41,12 @@ var app = builder.Build();
 app.UseExceptionHandler();
 
 app.UseStatusCodePages();
+
+app.UseMiddleware<SecurityHeadersMiddleware>();
+
+app.UseRouting();
+
+app.UseRateLimiter();
 
 if (app.Environment.IsDevelopment())
 {
@@ -91,6 +107,7 @@ app.Run();
 public partial class Program
 {
 }
+
 
 
 

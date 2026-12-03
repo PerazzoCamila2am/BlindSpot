@@ -1,4 +1,4 @@
-using FluentValidation;
+﻿using FluentValidation;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 
@@ -59,12 +59,24 @@ public sealed class GlobalExceptionHandler
         httpContext.Response.StatusCode =
             problem.Status!.Value;
 
-        await httpContext.Response.WriteAsJsonAsync(
-            problem,
-            options: null,
-            contentType: "application/problem+json",
-            cancellationToken: cancellationToken);
+        if (problem is ValidationProblemDetails validationProblem)
+        {
+            await httpContext.Response.WriteAsJsonAsync(
+                validationProblem,
+                options: null,
+                contentType: "application/problem+json",
+                cancellationToken: cancellationToken);
+        }
+        else
+        {
+            await httpContext.Response.WriteAsJsonAsync(
+                problem,
+                options: null,
+                contentType: "application/problem+json",
+                cancellationToken: cancellationToken);
+        }
 
         return true;
     }
 }
+
