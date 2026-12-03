@@ -1,4 +1,4 @@
-﻿openapi: 3.1.0
+openapi: 3.1.0
 
 info:
   title: BlindSpot API
@@ -57,6 +57,14 @@ paths:
       operationId: getZones
       summary: Get available urban zones
       responses:
+        '401':
+          description: Authentication required
+        '429':
+          description: Request limit exceeded
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '200':
           description: Available urban zones
           content:
@@ -78,6 +86,14 @@ paths:
             type: string
             format: uuid
       responses:
+        '401':
+          description: Authentication required
+        '429':
+          description: Request limit exceeded
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '200':
           description: Pedestrian network
           content:
@@ -94,6 +110,14 @@ paths:
       operationId: getProfiles
       summary: Get mobility profiles
       responses:
+        '401':
+          description: Authentication required
+        '429':
+          description: Request limit exceeded
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '200':
           description: Available mobility profiles
           content:
@@ -107,6 +131,14 @@ paths:
     get:
       operationId: getScenarios
       responses:
+        '401':
+          description: Authentication required
+        '429':
+          description: Request limit exceeded
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '200':
           description: Available scenarios
           content:
@@ -124,6 +156,16 @@ paths:
             schema:
               $ref: '#/components/schemas/CreateScenarioRequest'
       responses:
+        '401':
+          description: Authentication required
+        '403':
+          description: Insufficient planning permissions
+        '429':
+          description: Request limit exceeded
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '201':
           description: Scenario created
           content:
@@ -146,6 +188,14 @@ paths:
             type: string
             format: uuid
       responses:
+        '401':
+          description: Authentication required
+        '429':
+          description: Request limit exceeded
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '200':
           description: Scenario found
           content:
@@ -174,6 +224,16 @@ paths:
             schema:
               $ref: '#/components/schemas/SimulationRequest'
       responses:
+        '401':
+          description: Authentication required
+        '403':
+          description: Insufficient planning permissions
+        '429':
+          description: Request limit exceeded
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '200':
           description: Simulation result
           content:
@@ -223,7 +283,21 @@ paths:
                   minimum: 1
                   maximum: 30
                   default: 15
+                analysisMode:
+                  type: string
+                  enum: [Verified, Exploratory]
+                  default: Verified
       responses:
+        '401':
+          description: Authentication required
+        '403':
+          description: Insufficient planning permissions
+        '429':
+          description: Request limit exceeded
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '200':
           description: Optimization result
           content:
@@ -253,6 +327,16 @@ paths:
             schema:
               $ref: '#/components/schemas/SimulationRequest'
       responses:
+        '401':
+          description: Authentication required
+        '403':
+          description: Insufficient planning permissions
+        '429':
+          description: Request limit exceeded
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '200':
           description: Critical segment analysis
           content:
@@ -651,4 +735,80 @@ components:
 
 
 
+
+
+
+
+    RouteResult:
+      type: object
+      properties:
+        isReachable:
+          type: boolean
+        distanceMeters:
+          type: [number, 'null']
+        nodeIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        segmentIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+
+    RouteImpact:
+      type: object
+      properties:
+        originNodeId:
+          type: string
+          format: uuid
+        destinationId:
+          type: string
+          format: uuid
+        destinationNodeId:
+          type: string
+          format: uuid
+        destinationName:
+          type: string
+        isEssential:
+          type: boolean
+        baselineRoute:
+          $ref: '#/components/schemas/RouteResult'
+        impactedRoute:
+          $ref: '#/components/schemas/RouteResult'
+        isLost:
+          type: boolean
+        additionalDistanceMeters:
+          type: [number, 'null']
+
+
+    ProblemDetails:
+      type: object
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+        traceId:
+          type: string
+      additionalProperties: true
+
+    ValidationProblemDetails:
+      allOf:
+        - $ref: '#/components/schemas/ProblemDetails'
+        - type: object
+          properties:
+            errors:
+              type: object
+              additionalProperties:
+                type: array
+                items:
+                  type: string
 

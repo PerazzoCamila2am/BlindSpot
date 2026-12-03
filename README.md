@@ -1,72 +1,255 @@
-# BlindSpot
+﻿# BlindSpot
 
 ### Urban Impact & Accessibility Management
 
 > Una ciudad accesible empieza antes de construirla.
 
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4)
-![C%23](https://img.shields.io/badge/C%23-Backend-239120)
 ![React](https://img.shields.io/badge/React-Frontend-61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-Language-3178C6)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1)
-![Docker](https://img.shields.io/badge/Docker-Containers-2496ED)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1)
 ![Architecture](https://img.shields.io/badge/Architecture-Clean-blue)
-![Status](https://img.shields.io/badge/Status-In_Development-orange)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED)
+![OR-Tools](https://img.shields.io/badge/Optimization-CP--SAT-green)
+![CI](../../actions/workflows/ci.yml/badge.svg)
+![Status](https://img.shields.io/badge/Status-Functional_MVP-success)
 
 ---
 
-## Acerca de BlindSpot
+## 1. Acerca del producto
 
-BlindSpot es una plataforma de planificación urbana preventiva
-destinada a municipalidades y gobiernos locales.
+BlindSpot es una plataforma de planificación urbana preventiva destinada a municipalidades y gobiernos locales.
 
-Su propósito es anticipar, medir y reducir el impacto de las
-intervenciones urbanas sobre la accesibilidad peatonal mediante
-simulación computacional y optimización matemática.
+Permite anticipar, medir y reducir el impacto de las obras públicas sobre la accesibilidad peatonal mediante grafos, simulación computacional y optimización matemática.
 
-La plataforma permite analizar escenarios de obras públicas,
-detectar conflictos entre intervenciones e identificar
-planificaciones alternativas que reduzcan las barreras de
-accesibilidad.
+## 2. El problema
 
-## El problema
+Una intervención urbana puede parecer aceptable de manera aislada, pero su ejecución simultánea con otras obras puede interrumpir recorridos esenciales hacia hospitales, farmacias, escuelas y otros establecimientos.
 
-Las intervenciones sobre el espacio público pueden generar
-barreras de movilidad que no fueron contempladas durante
-su planificación.
+BlindSpot permite analizar estas consecuencias antes de ejecutar las intervenciones, transformando una gestión reactiva en una planificación preventiva.
 
-Una obra individual puede resultar aceptable, mientras que
-su ejecución simultánea con otras intervenciones puede
-interrumpir recorridos peatonales esenciales.
+## 3. Funcionalidades
 
-Estas situaciones pueden afectar especialmente a personas
-con movilidad reducida, adultos mayores, usuarios de sillas
-de ruedas y personas con lesiones temporales.
+- Dashboard territorial.
+- Cartografía interactiva basada en OpenStreetMap.
+- Red peatonal representada mediante grafos.
+- Perfiles de movilidad diferenciados.
+- Creación de escenarios de intervención urbana.
+- Simulación temporal de cierres peatonales.
+- Indicadores cuantitativos de accesibilidad.
+- Detección de segmentos críticos.
+- Optimización matemática de cronogramas.
+- Comparación entre planificación original y optimizada.
+- Autenticación JWT.
+- Autorización basada en roles.
+- Visualización tabular complementaria al mapa.
 
-BlindSpot busca transformar la gestión reactiva de estos
-problemas en una estrategia de planificación preventiva.
+## 4. Innovación técnica
 
-## Propuesta de valor
+La tecnología diferencial seleccionada es Google OR-Tools CP-SAT.
 
-BlindSpot propone incorporar la accesibilidad peatonal
-como una variable fundamental en la toma de decisiones
-municipales.
+El motor de optimización evalúa combinaciones temporales de obras y busca reducir la pérdida acumulada de conectividad peatonal.
 
-La plataforma busca permitir:
+La optimización conserva las intervenciones y sus duraciones dentro del horizonte temporal definido.
 
-- Simular intervenciones urbanas antes de ejecutarlas.
-- Evaluar el impacto sobre distintos perfiles de movilidad.
-- Identificar destinos que pierden conectividad peatonal.
-- Detectar conflictos entre obras simultáneas.
-- Identificar puntos críticos de infraestructura.
-- Optimizar cronogramas de intervención.
-- Comparar escenarios mediante indicadores cuantificables.
+Los destinos esenciales reciben una ponderación superior.
 
-## Modelo de negocio
+Una solución factible no implica necesariamente que el óptimo global haya sido demostrado.
 
-BlindSpot se plantea bajo un modelo Business to Government
-(B2G), mediante licencias institucionales destinadas a
-municipalidades y gobiernos locales.
+## 5. Indicador ARI
+
+Accessibility Retention Index.
+
+**ARI = Pares accesibles conservados / Pares inicialmente accesibles x 100**
+
+El indicador representa la proporción de relaciones origen-destino accesibles que se mantienen durante una intervención.
+
+Si no existen pares inicialmente accesibles, el indicador no resulta aplicable.
+
+ARI no representa el porcentaje de ciudadanos accesibles.
+
+## 6. Modos de análisis
+
+| Modo | Comportamiento |
+|---|---|
+| Verified | Utiliza conexiones cuya accesibilidad se encuentra confirmada |
+| Exploratory | Considera conexiones con información incompleta, excluyendo barreras conocidas |
+
+Los resultados exploratorios no certifican la accesibilidad física de la infraestructura.
+
+## 7. Arquitectura
+
+BlindSpot utiliza Clean Architecture para separar las reglas de negocio de los detalles tecnológicos.
+
+```mermaid
+flowchart TD
+    F[React + TypeScript] --> P[ASP.NET Core Web API]
+    P --> A[Application - CQRS / MediatR]
+    A --> D[Domain - Business Rules]
+    I[Infrastructure] --> A
+    I --> D
+    P -. Dependency Injection .-> I
+    I --> DB[(PostgreSQL)]
+    I --> O[Google OR-Tools CP-SAT]
+```
+
+## 8. Stack tecnológico
+
+| Componente | Tecnología |
+|---|---|
+| Backend | C# / .NET 10 |
+| API | ASP.NET Core Web API |
+| Arquitectura | Clean Architecture |
+| Persistencia | PostgreSQL 17 |
+| ORM | Entity Framework Core |
+| CQRS | MediatR |
+| Validaciones | FluentValidation |
+| Frontend | React / TypeScript |
+| Estilos | Tailwind CSS |
+| Cartografía | Leaflet / OpenStreetMap |
+| Algoritmo de recorridos | Dijkstra |
+| Optimización | Google OR-Tools CP-SAT |
+| Testing | xUnit |
+| Contrato API | OpenAPI 3.1 |
+| Integración continua | GitHub Actions |
+| Despliegue | Docker Compose / NGINX |
+
+## 9. Instalación rápida en Windows
+
+### Requisitos
+
+- Git.
+- Docker Desktop con Docker Compose.
+- PowerShell.
+- Conexión a Internet para descargar imágenes y dependencias.
+
+No es necesario instalar Visual Studio, Node.js ni el SDK de .NET directamente en el equipo.
+
+### Instalación
+
+```powershell
+git clone https://github.com/PerazzoCamila2am/BlindSpot.git
+cd BlindSpot
+git switch fix/bs-functional-audit
+
+powershell.exe -ExecutionPolicy Bypass -File .\setup.ps1
+```
+
+El instalador genera credenciales y claves criptográficas específicas para cada instalación nueva.
+
+Guardar de manera segura las contraseñas mostradas en la consola.
+
+La aplicación estará disponible en:
+
+**http://localhost:8080**
+
+### Detener la aplicación
+
+```powershell
+powershell.exe -ExecutionPolicy Bypass -File .\stop.ps1
+```
+
+Los datos se conservan en un volumen persistente de PostgreSQL.
+
+## 10. Usuarios y permisos
+
+| Rol | Consultas | Planificación | Simulación | Optimización |
+|---|---|---|---|---|
+| Administrator | Sí | Sí | Sí | Sí |
+| Planner | Sí | Sí | Sí | Sí |
+| Viewer | Sí | No | No | No |
+
+## 11. Datos de demostración
+
+BlindSpot incorpora dos redes principales:
+
+- Rosario Centro - Demo: red sintética con atributos conocidos.
+- Rosario Centro - OpenStreetMap V2: red basada en datos geográficos reales.
+
+La red sintética facilita la demostración controlada de las reglas de negocio y del motor de optimización.
+
+La red OSM contiene información incompleta y geometrías estimadas.
+
+## 12. Rendimiento
+
+Resultados del benchmark local ejecutado mediante Docker Compose.
+
+| Operación | Tiempo promedio |
+|---|---:|
+| Consultar zonas | 7.69 ms |
+| Consultar perfiles | 8.60 ms |
+| Consultar escenarios | 28.44 ms |
+| Consultar red Demo | 7.66 ms |
+| Consultar red OSM V2 | 15.37 ms |
+| Simulación Demo | 35.86 ms |
+| Simulación OSM V2 | 192.79 ms |
+| Optimización Demo | 115.94 ms |
+| Optimización OSM V2 | 483.76 ms |
+
+**46 solicitudes medidas, 46 exitosas y 0 fallidas.**
+
+Estos resultados corresponden a un escenario de prueba acotado y no constituyen una garantía de escalabilidad productiva.
+
+## 13. Calidad y seguridad
+
+- Pruebas unitarias de dominio y aplicación.
+- Pruebas de dependencias arquitectónicas.
+- Pruebas de integración HTTP y PostgreSQL.
+- Integración continua mediante GitHub Actions.
+- Autenticación JWT.
+- Hashing de contraseñas.
+- Autorización basada en roles.
+- Rate limiting.
+- Manejo global de excepciones.
+- Validación de solicitudes mediante FluentValidation.
+- Respuestas de error mediante ProblemDetails.
+- Auditoría OWASP API Security Top 10.
+- Auditoría de dependencias.
+- Evaluación automatizada de accesibilidad digital.
+
+Las auditorías de dependencias realizadas no detectaron vulnerabilidades conocidas en los paquetes .NET ni en las dependencias de producción npm analizadas.
+
+## 14. Accesibilidad digital
+
+BlindSpot incorpora etiquetas accesibles, indicadores de foco, navegación mediante teclado y representaciones tabulares complementarias a la cartografía.
+
+La auditoría inicial de Lighthouse sobre la pantalla de acceso obtuvo una puntuación de 95/100.
+
+Posteriormente se implementaron mejoras en el tamaño de los controles interactivos.
+
+El objetivo de accesibilidad es WCAG 2.2 AA, sin afirmar una certificación integral de cumplimiento.
+
+## 15. Documentación
+
+- [Contrato OpenAPI](docs/api/openapi.yaml)
+- [Decisiones de arquitectura](docs/adr/)
+- [Documentación del producto](docs/product/)
+- [Arquitectura técnica](docs/architecture/)
+- [Investigación](docs/research/)
+- [Evaluación de rendimiento](docs/quality/performance-report.md)
+- [Auditoría de seguridad](docs/quality/owasp-security-audit.md)
+- [Auditoría de accesibilidad](docs/quality/accessibility-audit.md)
+- [Gestión Scrum](docs/scrum/)
+
+## 16. Metodología
+
+El desarrollo utiliza prácticas de Scrum y Extreme Programming.
+
+- Product Backlog.
+- Sprints.
+- Historias de usuario.
+- Criterios de aceptación.
+- GitHub Issues.
+- GitHub Projects.
+- Pruebas automatizadas.
+- Refactorización.
+- Integración continua.
+- Decisiones arquitectónicas documentadas mediante ADRs.
+
+## 17. Modelo de negocio
+
+Business to Government (B2G).
+
+El producto propone licencias institucionales para municipalidades y gobiernos locales.
 
 ### Usuarios principales
 
@@ -85,132 +268,37 @@ municipalidades y gobiernos locales.
 - Familias con cochecitos de bebé.
 - Ciudadanía en general.
 
-## Innovación técnica
+La validación comercial y la adopción institucional forman parte de la evolución futura del producto.
 
-La innovación técnica propuesta consiste en la utilización de
-Google OR-Tools CP-SAT como motor de optimización matemática
-para la planificación de intervenciones urbanas.
+## 18. Limitaciones
 
-El sistema buscará alternativas de planificación que minimicen
-la pérdida de accesibilidad, respetando las restricciones
-temporales y operativas de las obras.
+- MVP académico de una sola institución.
+- Cobertura geográfica limitada.
+- Datos de accesibilidad incompletos.
+- Optimización acotada a ocho intervenciones por escenario.
+- Horizonte máximo de simulación de 90 días.
+- Sin certificación independiente de accesibilidad física.
+- Sin validación de escalabilidad para una ciudad completa.
+- Despliegue local no destinado a exposición pública directa.
 
-La infraestructura peatonal será representada mediante grafos,
-permitiendo analizar conectividad, recorridos alternativos
-y vulnerabilidades de la red.
+Los resultados constituyen herramientas de apoyo a la planificación y no reemplazan las evaluaciones profesionales.
 
-## Funcionalidades previstas para el MVP
+## 19. Fuentes geográficas
 
-- Visualización de una red peatonal urbana.
-- Selección de perfiles de movilidad.
-- Registro de intervenciones urbanas.
-- Creación de escenarios de simulación.
-- Análisis de impacto sobre la accesibilidad.
-- Detección de conflictos entre intervenciones.
-- Optimización matemática de cronogramas.
-- Comparación de escenarios originales y optimizados.
+Datos cartográficos: OpenStreetMap contributors.
 
-## Stack tecnológico propuesto
+https://www.openstreetmap.org/copyright
 
-| Componente | Tecnología |
-|---|---|
-| Backend | C# / .NET 10 |
-| API | ASP.NET Core Web API |
-| Arquitectura | Clean Architecture |
-| Persistencia | PostgreSQL |
-| ORM | Entity Framework Core |
-| CQRS | MediatR |
-| Validaciones | FluentValidation |
-| Frontend | React + TypeScript |
-| Estilos | Tailwind CSS |
-| Mapas | Leaflet + OpenStreetMap |
-| Optimización | Google OR-Tools CP-SAT |
-| Testing | xUnit |
-| API Documentation | OpenAPI 3.1 |
-| CI | GitHub Actions |
-| Contenedores | Docker Compose |
+## 20. Contexto académico
 
-## Arquitectura
-
-El proyecto adoptará Clean Architecture, separando las
-reglas de negocio de los detalles tecnológicos.
-
-```mermaid
-flowchart TD
-    F[Frontend] --> P[Presentation]
-    P --> A[Application]
-    A --> D[Domain]
-    I[Infrastructure] --> A
-    I --> D
-    P -. Configuración de dependencias .-> I
-```
-
-## Estructura del repositorio
-
-```text
-BlindSpot/
-├── src/
-├── tests/
-├── frontend/
-├── data/
-├── docs/
-│   ├── product/
-│   ├── research/
-│   ├── architecture/
-│   ├── adr/
-│   ├── api/
-│   ├── security/
-│   ├── testing/
-│   ├── scrum/
-│   └── delivery/
-└── .github/
-    └── workflows/
-```
-
-## Metodología de desarrollo
-
-BlindSpot adoptará prácticas de Scrum y Extreme Programming:
-
-- Product Backlog.
-- Desarrollo iterativo mediante sprints.
-- Historias de usuario y criterios de aceptación.
-- Test Driven Development (TDD).
-- Integración continua.
-- Refactorización.
-- Documentación de decisiones arquitectónicas mediante ADRs.
-
-## Seguridad y accesibilidad
-
-El proyecto contemplará los riesgos definidos por
-OWASP API Security Top 10, así como principios de
-usabilidad y accesibilidad digital.
-
-Los resultados de BlindSpot constituirán herramientas de
-apoyo a la planificación y no reemplazarán las evaluaciones
-profesionales ni las autorizaciones administrativas.
-
-## Instalación
-
-El proyecto se encuentra actualmente en desarrollo.
-
-Las instrucciones de instalación y ejecución mediante
-Docker Compose se incorporarán a medida que se complete
-la implementación.
-
-## Estado del proyecto
-
-Actualmente en etapa inicial de investigación, planificación
-y diseño arquitectónico.
-
-## Contexto académico
-
-Trabajo Práctico Final
+**Trabajo Práctico Final**
 
 - Universidad Abierta Interamericana (UAI).
 - Ingeniería en Sistemas.
 - Metodologías y Desarrollos Web.
 - Asignatura T123-41.
-- Año 2026.
+- Autora: Camila Perazzo.
+- Año: 2026.
 
 ---
 
