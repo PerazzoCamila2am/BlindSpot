@@ -129,7 +129,7 @@ No es necesario instalar Visual Studio, Node.js ni el SDK de .NET directamente e
 ```powershell
 git clone https://github.com/PerazzoCamila2am/BlindSpot.git
 cd BlindSpot
-git switch fix/bs-functional-audit
+
 
 powershell.exe -ExecutionPolicy Bypass -File .\setup.ps1
 ```
@@ -317,5 +317,6 @@ https://www.openstreetmap.org/copyright
 ---
 
 **BlindSpot — Una ciudad accesible empieza antes de construirla.**
+
 
 
