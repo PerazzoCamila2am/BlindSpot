@@ -1,4 +1,4 @@
-﻿using BlindSpot.Infrastructure.Geospatial;
+using BlindSpot.Infrastructure.Geospatial;
 using BlindSpot.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -45,7 +45,28 @@ public static class DatabaseInitialization
                 .GetRequiredService<OsmNetworkImporter>();
 
             await importer.ImportAsync(osmPath);
+
+            var transportImporter = scope.ServiceProvider
+                .GetRequiredService<TransportDestinationImporter>();
+
+            await transportImporter.ImportAsync(osmPath);
         }
+
+        var municipalPath =
+            app.Configuration["InitializeMunicipalPath"];
+
+        if (!string.IsNullOrWhiteSpace(municipalPath))
+        {
+            var municipalImporter = scope.ServiceProvider
+                .GetRequiredService<MunicipalDestinationImporter>();
+
+            await municipalImporter.ImportAsync(municipalPath);
+        }
+
+        var demonstrationSeeder = scope.ServiceProvider
+            .GetRequiredService<DemonstrationScenarioSeeder>();
+
+        await demonstrationSeeder.SeedAsync();
 
         app.Logger.LogInformation(
             "BlindSpot database initialization completed.");

@@ -1,4 +1,4 @@
-﻿using BlindSpot.Domain.Entities;
+using BlindSpot.Domain.Entities;
 using BlindSpot.Domain.Enums;
 using BlindSpot.Domain.ValueObjects;
 
@@ -78,7 +78,7 @@ public sealed class CriticalSegmentAnalyzer
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
-                var evaluation = _evaluator.Evaluate(segment, profile);
+                var evaluation = _evaluator.Evaluate(segment, profile, analysisMode);
 
                 if (evaluation.Status != AccessibilityStatus.Accessible && !(analysisMode == AnalysisMode.Exploratory && evaluation.Status == AccessibilityStatus.Unknown))
                 {
@@ -161,4 +161,3 @@ public sealed class CriticalSegmentAnalyzer
         Destination Destination,
         RouteResult Route);
 }
-

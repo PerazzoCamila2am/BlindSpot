@@ -1,4 +1,4 @@
-﻿import OriginSelector from '../features/simulation/OriginSelector'
+import OriginSelector from '../features/simulation/OriginSelector'
 import AnalysisModeSelector from '../features/simulation/AnalysisModeSelector'
 import type { AnalysisMode } from '../features/simulation/AnalysisModeSelector'
 
@@ -17,7 +17,7 @@ export default function CriticalSegmentsPage() {
   const [profileId, setProfileId] = useState('')
   const [results, setResults] = useState<CriticalSegment[]>([])
   const [originIds, setOriginIds] = useState<string[]>([])
-  const [analysisMode, setAnalysisMode] = useState<AnalysisMode>('Verified')
+  const [analysisMode, setAnalysisMode] = useState<AnalysisMode>('Exploratory')
 
   const [running, setRunning] = useState(false)
   const [completed, setCompleted] = useState(false)
@@ -277,5 +277,3 @@ export default function CriticalSegmentsPage() {
     </div>
   )
 }
-
-

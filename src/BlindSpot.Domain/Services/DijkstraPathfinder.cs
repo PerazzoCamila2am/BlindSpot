@@ -1,4 +1,4 @@
-﻿using BlindSpot.Domain.Enums;
+using BlindSpot.Domain.Enums;
 using BlindSpot.Domain.Entities;
 using BlindSpot.Domain.ValueObjects;
 
@@ -59,7 +59,7 @@ public sealed class DijkstraPathfinder
             }
 
             var evaluation =
-                _evaluator.Evaluate(segment, profile);
+                _evaluator.Evaluate(segment, profile, analysisMode);
 
             if (!evaluation.IsAccessible &&
                 !(analysisMode == AnalysisMode.Exploratory &&
@@ -170,4 +170,3 @@ public sealed class DijkstraPathfinder
         Guid SegmentId,
         double Distance);
 }
-

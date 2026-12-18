@@ -1,4 +1,4 @@
-﻿using BlindSpot.Domain.Enums;
+using BlindSpot.Domain.Enums;
 
 namespace BlindSpot.Domain.Entities;
 
@@ -49,7 +49,7 @@ public sealed class Destination
     public void SetGeographicLocation(
         double latitude,
         double longitude,
-        long osmNodeId)
+        long? osmNodeId)
     {
         if (!double.IsFinite(latitude) ||
             latitude < -90 || latitude > 90)
@@ -73,5 +73,3 @@ public sealed class Destination
         OsmNodeId = osmNodeId;
     }
 }
-
-

@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import {
   Accessibility,
   Route,
@@ -41,7 +41,12 @@ export default function SimulationResults({
   )
 
   const [profileId, setProfileId] = useState(profiles[0]?.[0] ?? '')
-  const [dayIndex, setDayIndex] = useState(0)
+  const [dayIndex, setDayIndex] = useState(() =>
+    Math.max(0, result.days
+      .filter(day => day.profileId === profiles[0]?.[0])
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .findIndex(day => day.blockedSegmentIds.length > 0))
+  )
   const [routeIndex, setRouteIndex] = useState<number | null>(null)
 
   const days = result.days
@@ -60,11 +65,7 @@ export default function SimulationResults({
 
   return (
     <div className="space-y-6">
-      {result.analysisMode === 'Exploratory' && (
-        <p role="status" className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-300">
-          Resultados de conectividad exploratoria. La accesibilidad física no está garantizada.
-        </p>
-      )}
+
 
       <section className="rounded-xl border border-slate-800 bg-panel p-5">
         <div className="grid gap-5 md:grid-cols-2">
@@ -135,6 +136,36 @@ export default function SimulationResults({
           value={day.blockedSegmentIds.length}
           description="Conexiones bloqueadas ese día"
           icon={<Construction size={20} />}
+        />
+      </section>
+
+            <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <MetricCard
+          title="Pares alcanzables inicialmente"
+          value={day.indicator.baselineReachablePairs}
+          description="Conectividad antes de las obras"
+          icon={<Route size={20} />}
+        />
+
+        <MetricCard
+          title="Pares conservados"
+          value={day.indicator.retainedReachablePairs}
+          description="Conectividad durante las obras"
+          icon={<Accessibility size={20} />}
+        />
+
+        <MetricCard
+          title="Recorridos con desvíos"
+          value={day.routes.filter(r => (r.additionalDistanceMeters ?? 0) > 0).length}
+          description="Rutas que requieren caminar más"
+          icon={<AlertTriangle size={20} />}
+        />
+
+        <MetricCard
+          title="Distancia adicional acumulada"
+          value={`${Math.round(day.routes.reduce((total, r) => total + (r.additionalDistanceMeters ?? 0), 0))} m`}
+          description="Suma de los desvíos analizados"
+          icon={<Route size={20} />}
         />
       </section>
 
@@ -292,4 +323,3 @@ export default function SimulationResults({
     </div>
   )
 }
-

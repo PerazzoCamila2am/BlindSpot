@@ -8,19 +8,21 @@ public sealed class AccessibilityEvaluator
 {
     public AccessibilityEvaluation Evaluate(
         PedestrianSegment segment,
-        AccessibilityProfile profile)
+        AccessibilityProfile profile, AnalysisMode analysisMode = AnalysisMode.Verified)
     {
         ArgumentNullException.ThrowIfNull(segment);
         ArgumentNullException.ThrowIfNull(profile);
 
-        var attributes = segment.Accessibility;
+        var attributes = analysisMode == AnalysisMode.Exploratory
+            ? ExploratoryAccessibilityModel.Resolve(segment)
+            : segment.Accessibility;
 
         var barriers = new List<string>();
         var unknowns = new List<string>();
 
         EvaluateWidth(attributes, profile, barriers, unknowns);
         EvaluateSlope(attributes, profile, barriers, unknowns);
-        EvaluateSteps(segment, profile, barriers, unknowns);
+        EvaluateSteps(attributes, segment, profile, barriers, unknowns);
         EvaluateObstacle(attributes, barriers, unknowns);
         EvaluateCurbRamp(segment, profile, barriers, unknowns);
         EvaluateSurface(attributes, profile, barriers, unknowns);
@@ -94,7 +96,7 @@ public sealed class AccessibilityEvaluator
         }
     }
 
-    private static void EvaluateSteps(
+    private static void EvaluateSteps(AccessibilityAttributes attributes,
         PedestrianSegment segment,
         AccessibilityProfile profile,
         List<string> barriers,
@@ -112,11 +114,11 @@ public sealed class AccessibilityEvaluator
             return;
         }
 
-        if (!segment.Accessibility.StepCount.HasValue)
+        if (!attributes.StepCount.HasValue)
         {
             unknowns.Add("STEP_COUNT_UNKNOWN");
         }
-        else if (segment.Accessibility.StepCount.Value >
+        else if (attributes.StepCount.Value >
                  profile.MaximumSteps.Value)
         {
             barriers.Add("EXCESSIVE_STEPS");

@@ -1,4 +1,4 @@
-﻿export type AnalysisMode = 'Verified' | 'Exploratory'
+export type AnalysisMode = 'Verified' | 'Exploratory'
 
 interface Props {
   mode: AnalysisMode
@@ -25,17 +25,11 @@ export default function AnalysisModeSelector({
           className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3"
         >
           <option value="Verified">Accesibilidad verificada</option>
-          <option value="Exploratory">Conectividad exploratoria</option>
+          <option value="Exploratory">Planificación con valores de referencia</option>
         </select>
       </label>
 
-      {mode === 'Exploratory' && (
-        <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-300">
-          Este análisis admite conexiones con información incompleta.
-          Sus resultados son hipótesis de planificación y no garantizan
-          recorridos físicamente accesibles.
-        </div>
-      )}
+
     </section>
   )
 }
