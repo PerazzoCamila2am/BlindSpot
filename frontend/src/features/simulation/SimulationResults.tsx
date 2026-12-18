@@ -63,6 +63,16 @@ export default function SimulationResults({
     ? undefined
     : day.routes[routeIndex]
 
+  const affectedDestinations = network.destinations.flatMap(destination => {
+    const affected = day.routes
+      .map((item, index) => ({ item, index }))
+      .filter(({ item }) => item.destinationId === destination.id &&
+        (item.isLost || (item.additionalDistanceMeters ?? 0) > 0))
+    if (!affected.length) return []
+    const lost = affected.filter(({ item }) => item.isLost)
+    return [{ destination, affected, lost, representative: lost[0] ?? affected[0] }]
+  })
+
   return (
     <div className="space-y-6">
 
@@ -174,10 +184,16 @@ export default function SimulationResults({
       <InterventionTimeline scenario={scenario} />
 
       <section className="grid gap-6 xl:grid-cols-[2fr_1fr]">
-        <div className="overflow-hidden rounded-xl border border-slate-800 bg-panel">
+        <div id="simulation-territory" className="scroll-mt-4 overflow-hidden rounded-xl border border-slate-800 bg-panel">
           <h2 className="p-5 font-semibold">
             Impacto territorial
           </h2>
+          {route && (
+            <p className="px-5 pb-4 text-sm text-slate-300">
+              Nodo {network.nodes.findIndex(node => node.id === route.originNodeId) + 1}
+              {' → '}{route.destinationName} · {route.isLost ? 'Sin ruta durante las obras' : 'Recorrido seleccionado'}
+            </p>
+          )}
 
           <div className="h-[500px]">
             <NetworkMap
@@ -197,50 +213,41 @@ export default function SimulationResults({
 
         <section className="rounded-xl border border-slate-800 bg-panel p-5">
           <h2 className="font-semibold">
-            Destinos afectados
+            Destinos afectados ({affectedDestinations.length})
           </h2>
 
           <div className="mt-4 max-h-[450px] space-y-3 overflow-y-auto">
-            {day.routes
-              .map((item, index) => ({ item, index }))
-              .filter(({ item }) =>
-                item.isLost ||
-                (item.additionalDistanceMeters ?? 0) > 0
-              )
-              .map(({ item, index }) => (
-                <button
-                  key={`${item.originNodeId}-${item.destinationId}`}
-                  onClick={() => setRouteIndex(index)}
-                  aria-pressed={routeIndex === index}
-                  className={`w-full rounded-lg border p-4 text-left ${
-                    routeIndex === index
-                      ? 'border-sky-400 bg-sky-500/10'
-                      : 'border-slate-700'
-                  }`}
-                >
-                  <p className="font-medium">{item.destinationName}</p>
-
-                  {item.isEssential && (
-                    <p className="text-xs text-violet-400">
-                      Destino esencial
-                    </p>
-                  )}
-
-                  <p className={`mt-2 text-sm ${
-                    item.isLost ? 'text-red-400' : 'text-orange-400'
-                  }`}>
-                    {item.isLost
-                      ? 'Conectividad perdida'
-                      : `Desvío adicional: ${Math.round(item.additionalDistanceMeters ?? 0)} m`}
+            {affectedDestinations.map(({ destination, affected, lost, representative }) => (
+              <button
+                key={destination.id}
+                onClick={() => setRouteIndex(representative.index)}
+                aria-pressed={route?.destinationId === destination.id}
+                className={`w-full rounded-lg border p-4 text-left ${
+                  route?.destinationId === destination.id
+                    ? 'border-sky-400 bg-sky-500/10'
+                    : 'border-slate-700'
+                }`}
+              >
+                <p className="font-medium">{destination.name}</p>
+                {destination.isEssential && (
+                  <p className="text-xs text-violet-400">Destino esencial</p>
+                )}
+                {lost.length > 0 && (
+                  <p className="mt-2 text-sm text-red-400">
+                    {lost.length} orígenes sin acceso
                   </p>
-                </button>
-              ))}
+                )}
+                {affected.length > lost.length && (
+                  <p className="mt-2 text-sm text-orange-400">
+                    {affected.length - lost.length} orígenes con desvíos
+                  </p>
+                )}
+                <p className="mt-2 text-xs text-slate-400">Ver un recorrido afectado</p>
+              </button>
+            ))}
           </div>
 
-          {!day.routes.some(item =>
-            item.isLost ||
-            (item.additionalDistanceMeters ?? 0) > 0
-          ) && (
+          {affectedDestinations.length === 0 && (
             <p className="mt-4 text-sm text-slate-400">
               No se detectaron pérdidas ni desvíos respecto de la red original.
             </p>
@@ -303,7 +310,10 @@ export default function SimulationResults({
                   <td className="p-3">
                     <button
                       aria-pressed={routeIndex === index}
-                      onClick={() => setRouteIndex(index)}
+                      onClick={() => {
+                        setRouteIndex(index)
+                        document.getElementById('simulation-territory')?.scrollIntoView({ block: 'start' })
+                      }}
                       className="text-emerald-400 underline"
                     >
                       Ver ruta

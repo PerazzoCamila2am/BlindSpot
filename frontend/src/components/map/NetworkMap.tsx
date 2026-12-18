@@ -134,11 +134,10 @@ export default function NetworkMap({
               color,
               weight: critical || selected || blocked || baseline || impacted ? 7 : 4,
               opacity: 0.95,
-              dashArray: segment.isEstimatedGeometry && !blocked ? '3 7' : blocked
-                ? '5 5'
-                : unknown
-                  ? '10 8'
-                  : undefined
+              dashArray: blocked ? '5 5'
+                : baseline || impacted || selected || critical ? undefined
+                : segment.isEstimatedGeometry ? '3 7'
+                : unknown ? '10 8' : undefined
             }}
             eventHandlers={{
               click: () => onSegmentSelect?.(segment.id)
