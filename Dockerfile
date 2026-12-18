@@ -20,6 +20,7 @@ WORKDIR /app
 COPY --from=build /app/publish .
 
 COPY data/geospatial/rosario-centro.osm /app/data/rosario-centro.osm
+COPY data/geospatial/municipal/lugares-zona.json /app/data/lugares-zona.json
 
 ENV ASPNETCORE_HTTP_PORTS=8080
 

@@ -1,4 +1,4 @@
-﻿import OriginSelector from '../features/simulation/OriginSelector'
+import OriginSelector from '../features/simulation/OriginSelector'
 import AnalysisModeSelector from '../features/simulation/AnalysisModeSelector'
 import type { AnalysisMode } from '../features/simulation/AnalysisModeSelector'
 
@@ -27,7 +27,7 @@ export default function SimulationsPage() {
   const [profileIds, setProfileIds] = useState<string[] | null>(null)
 
   const [originIds, setOriginIds] = useState<string[]>([])
-  const [analysisMode, setAnalysisMode] = useState<AnalysisMode>('Verified')
+  const [analysisMode, setAnalysisMode] = useState<AnalysisMode>('Exploratory')
 
   const [running, setRunning] = useState(false)
   const [message, setMessage] = useState('')
@@ -196,4 +196,3 @@ export default function SimulationsPage() {
     </div>
   )
 }
-

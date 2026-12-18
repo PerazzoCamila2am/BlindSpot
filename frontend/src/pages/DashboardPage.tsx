@@ -51,7 +51,7 @@ export default function DashboardPage() {
       </section>
 
       <div className="rounded-lg border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-sm text-amber-300">
-        {network.zone.name.includes('OpenStreetMap') ? 'Geometría real de OpenStreetMap. Accesibilidad física pendiente de verificación.' : 'Entorno de demostración: la red contiene datos sintéticos.'}
+        {network.zone.name.includes('OpenStreetMap') ? 'Cartografía OpenStreetMap y datos municipales. Modelo de planificación urbana.' : 'Entorno de demostración: la red contiene datos sintéticos.'}
       </div>
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -84,7 +84,9 @@ export default function DashboardPage() {
         />
       </section>
 
-      <section className="grid gap-6 xl:grid-cols-[2fr_1fr]">
+      
+
+<section className="grid gap-6 xl:grid-cols-[2fr_1fr]">
         <div className="overflow-hidden rounded-xl border border-slate-800 bg-panel">
           <div className="border-b border-slate-800 p-5">
             <h2 className="font-semibold text-white">
@@ -100,11 +102,7 @@ export default function DashboardPage() {
             <NetworkMap network={network} />
           </div>
 
-          <div className="flex flex-wrap gap-4 p-4 text-xs text-slate-400">
-            <span>Gris: datos verificados</span>
-            <span>Amarillo discontinuo: datos incompletos</span>
-            <span>Violeta: destino esencial</span>
-          </div>
+
         </div>
 
         <div className="rounded-xl border border-slate-800 bg-panel p-5">
@@ -154,5 +152,4 @@ export default function DashboardPage() {
     </div>
   )
 }
-
 

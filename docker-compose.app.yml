@@ -18,6 +18,7 @@ services:
       ApplyMigrations: "true"
       InitializeDemoData: "true"
       InitializeOsmPath: /app/data/rosario-centro.osm
+      InitializeMunicipalPath: /app/data/lugares-zona.json
 
       Jwt__Issuer: BlindSpot
       Jwt__Audience: BlindSpot.Client

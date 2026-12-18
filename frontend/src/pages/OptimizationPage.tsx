@@ -1,4 +1,4 @@
-﻿import OriginSelector from '../features/simulation/OriginSelector'
+import OriginSelector from '../features/simulation/OriginSelector'
 import AnalysisModeSelector from '../features/simulation/AnalysisModeSelector'
 import type { AnalysisMode } from '../features/simulation/AnalysisModeSelector'
 
@@ -37,7 +37,7 @@ export default function OptimizationPage() {
   const [timeLimit, setTimeLimit] = useState(15)
 
   const [originIds, setOriginIds] = useState<string[]>([])
-  const [analysisMode, setAnalysisMode] = useState<AnalysisMode>('Verified')
+  const [analysisMode, setAnalysisMode] = useState<AnalysisMode>('Exploratory')
 
   const [running, setRunning] = useState(false)
   const [message, setMessage] = useState('')
@@ -325,4 +325,3 @@ export default function OptimizationPage() {
     </div>
   )
 }
-

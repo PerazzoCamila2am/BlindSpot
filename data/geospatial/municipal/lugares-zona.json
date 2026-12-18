@@ -1,0 +1,61 @@
+[
+  {
+    "id": 2082,
+    "nombre": "Área de Artes Escénicas (SCyE)",
+    "direccion": "MITRE GENERAL BARTOLOME 948",
+    "etiquetas": [
+      "Oficina",
+      "Datos útiles"
+    ],
+    "latitud": -32.948130815256874,
+    "longitud": -60.64020199093657
+  },
+  {
+    "id": 2908,
+    "nombre": "Consulado República Árabe de Siria",
+    "direccion": "CORDOBA 1183",
+    "etiquetas": [
+      "Institución",
+      "Datos útiles"
+    ],
+    "latitud": -32.94633498105804,
+    "longitud": -60.63937343125973
+  },
+  {
+    "id": 3718,
+    "nombre": "Feria de artesanos Plaza Sarmiento",
+    "direccion": "ENTRE RIOS 1000",
+    "etiquetas": [
+      "Mercados y ferias",
+      "Datos útiles"
+    ],
+    "latitud": -32.948581500728615,
+    "longitud": -60.64146082992987
+  },
+  {
+    "id": 146,
+    "nombre": "Empresa Provincial de la Energía (EPE)- Sucursal Rioja",
+    "direccion": "RIOJA 1339",
+    "etiquetas": [
+      "Servicios",
+      "Realiza Trámites",
+      "Datos útiles"
+    ],
+    "latitud": -32.947121461127736,
+    "longitud": -60.64182553414507
+  },
+  {
+    "id": 1706,
+    "nombre": "Teatro Municipal La Comedia",
+    "direccion": "MITRE GENERAL BARTOLOME 958",
+    "etiquetas": [
+      "Teatro",
+      "Cultura",
+      "Datos útiles",
+      "Punto cuidar",
+      "MuniBot"
+    ],
+    "latitud": -32.9482542598458,
+    "longitud": -60.64023623046875
+  }
+]

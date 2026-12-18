@@ -31,7 +31,17 @@ export default function TerritorialComparison({
     profiles[0]?.[0] ?? ''
   )
 
-  const [dayIndex, setDayIndex] = useState(0)
+  function worstDayIndex(id: string) {
+    const days = result.originalSimulation.days
+      .filter(day => day.profileId === id)
+      .sort((a, b) => a.date.localeCompare(b.date))
+
+    return days.reduce((worst, day, index) =>
+      day.indicator.lostPairs > (days[worst]?.indicator.lostPairs ?? 0)
+        ? index : worst, 0)
+  }
+
+  const [dayIndex, setDayIndex] = useState(() => worstDayIndex(profiles[0]?.[0] ?? ''))
 
   const original = result.originalSimulation.days
     .filter(day => day.profileId === profileId)
@@ -65,7 +75,7 @@ export default function TerritorialComparison({
             value={profileId}
             onChange={e => {
               setProfileId(e.target.value)
-              setDayIndex(0)
+              setDayIndex(worstDayIndex(e.target.value))
             }}
             className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3"
           >

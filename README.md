@@ -181,7 +181,13 @@ BlindSpot incorpora dos redes principales:
 
 La red sintética facilita la demostración controlada de las reglas de negocio y del motor de optimización.
 
-La red OSM contiene información incompleta y geometrías estimadas.
+La red OSM incluye 116 nodos, 131 conexiones y 16 destinos,
+enriquecidos mediante fuentes municipales y de OpenStreetMap.
+
+La modalidad de planificación utiliza valores de referencia
+cuando faltan atributos físicos de accesibilidad.
+
+[Consultar demostración funcional sobre Rosario](docs/delivery/demo/rosario-osm-demo.md).
 
 ## 12. Rendimiento
 
@@ -331,6 +337,7 @@ https://www.openstreetmap.org/copyright
 ---
 
 **BlindSpot — Una ciudad accesible empieza antes de construirla.**
+
 
 
 

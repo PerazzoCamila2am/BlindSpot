@@ -1,4 +1,4 @@
-﻿using BlindSpot.Infrastructure.Geospatial;
+using BlindSpot.Infrastructure.Geospatial;
 using BlindSpot.Infrastructure.Optimization;
 using BlindSpot.Application.Abstractions.Optimization;
 using BlindSpot.Application.Abstractions.Persistence;
@@ -34,12 +34,10 @@ public static class DependencyInjection
         services.AddScoped<OsmNetworkImporter>();
         services.AddScoped<OsmAccessibilityUpdater>();
         services.AddScoped<OsmDestinationUpdater>();
+        services.AddScoped<MunicipalDestinationImporter>();
+        services.AddScoped<TransportDestinationImporter>();
+        services.AddScoped<DemonstrationScenarioSeeder>();
 
         return services;
     }
 }
-
-
-
-
-
