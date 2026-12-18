@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+﻿import { useEffect } from 'react'
 import { osmEvidence } from '../../data/osmEvidence'
 import {
   MapContainer,
@@ -23,6 +23,8 @@ interface NetworkMapProps {
   criticalSegmentIds?: string[]
   baselineSegmentIds?: string[]
   impactedSegmentIds?: string[]
+  routeOriginNodeId?: string
+  routeDestinationNodeId?: string
   onSegmentSelect?: (segmentId: string) => void
 }
 
@@ -53,6 +55,8 @@ export default function NetworkMap({
   criticalSegmentIds = [],
   baselineSegmentIds = [],
   impactedSegmentIds = [],
+  routeOriginNodeId,
+  routeDestinationNodeId,
   onSegmentSelect
 }: NetworkMapProps) {
   const nodes = new Map(
@@ -271,6 +275,40 @@ export default function NetworkMap({
           </CircleMarker>
         )
       })}
+      <Pane name="route-endpoints" style={{ zIndex: 475 }}>
+        {network.nodes
+          .filter(node =>
+            node.id === routeOriginNodeId ||
+            node.id === routeDestinationNodeId
+          )
+          .map(node => (
+            <CircleMarker
+              key={node.id}
+              center={[node.latitude, node.longitude]}
+              radius={9}
+              pathOptions={{
+                color: '#ffffff',
+                weight: 3,
+                fillColor: node.id === routeOriginNodeId
+                  ? '#0284c7'
+                  : '#9333ea',
+                fillOpacity: 1
+              }}
+            >
+              <Tooltip permanent direction="top" offset={[0, -10]}>
+                <strong>
+                  {node.id === routeOriginNodeId &&
+                   node.id === routeDestinationNodeId
+                    ? 'Origen y destino'
+                    : node.id === routeOriginNodeId
+                      ? 'Origen'
+                      : 'Destino'}
+                </strong>
+              </Tooltip>
+            </CircleMarker>
+          ))}
+      </Pane>
     </MapContainer>
   )
 }
+

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import {
   Accessibility,
   Route,
@@ -199,6 +199,8 @@ export default function SimulationResults({
             <NetworkMap
               network={network}
               blockedSegmentIds={day.blockedSegmentIds}
+              routeOriginNodeId={route?.originNodeId}
+              routeDestinationNodeId={route?.destinationNodeId}
               baselineSegmentIds={route?.baselineRoute.segmentIds ?? []}
               impactedSegmentIds={route?.impactedRoute.segmentIds ?? []}
             />
@@ -333,3 +335,4 @@ export default function SimulationResults({
     </div>
   )
 }
+
