@@ -26,7 +26,7 @@ export default function NetworkPage() {
 
   return (
     <div className="space-y-6">
-      <DataQualityPanel network={network} />
+
       <div>
         <h1 className="text-3xl font-bold text-white">
           Red peatonal urbana
@@ -81,6 +81,15 @@ export default function NetworkPage() {
         </section>
       </div>
 
+      <details className="rounded-xl border border-slate-800 bg-panel p-4">
+        <summary className="cursor-pointer text-sm text-slate-400">
+          Consultar calidad de datos territoriales
+        </summary>
+        <div className="mt-4">
+          <DataQualityPanel network={network} />
+        </div>
+      </details>
+
       <section className="overflow-hidden rounded-xl border border-slate-800 bg-panel">
         <h2 className="border-b border-slate-800 p-5 font-semibold">
           Inventario de conexiones
@@ -128,4 +137,5 @@ export default function NetworkPage() {
     </div>
   )
 }
+
 
